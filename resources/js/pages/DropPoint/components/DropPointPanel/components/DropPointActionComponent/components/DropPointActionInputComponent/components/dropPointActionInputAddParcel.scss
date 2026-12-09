@@ -1,0 +1,27 @@
+@import '../../../../../../../../../../sass/variables';
+
+.drop-point-action-add-input {
+  margin-top: 1.25rem;
+  width: 100%;
+  display: flex;
+  align-items: center;
+
+  i {
+    width: 1.625rem;
+    height: 1.625rem;
+    background-color: $blue-dark;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: $white !important;
+    margin-right: 1rem !important;
+    cursor: pointer;
+  }
+    
+  p {
+    margin-bottom: 0 !important;
+    font-size: $font-size-base !important;
+    font-weight: $font-weight-500 !important;
+  }
+}

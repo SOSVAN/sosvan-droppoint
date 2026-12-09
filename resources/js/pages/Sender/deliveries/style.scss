@@ -1,0 +1,43 @@
+@import '../../../../sass/variables';
+
+.sender-deliveries-container {
+  margin: 5rem auto;
+  max-width: 62.5rem;
+  width: 100%;
+  .sender-deliveries-header {
+    border-bottom: 1px solid $light-gray;
+    padding-bottom: 1.39375rem;
+    display: flex;
+    align-items: center;
+    img {
+      width: 1.640625rem;
+      height: 1.59375rem;
+      margin-right: 0.804375rem;
+    }
+    h3 {
+      color: $black;
+      font-size: $font-size-18;
+      font-weight: $font-weight-600;
+      font-family: $font-family-barlow;
+      text-transform: uppercase;
+    }
+  }
+  .sender-deliveries-buttons {
+    display: flex;
+    justify-content: space-between;
+    padding: 1.25rem 0;
+    button {
+      margin: 0;
+      &.typeSubmitButton {
+        width: 9.5625rem;
+        p {
+          margin: 0;
+          font-weight: $font-weight-500;
+          i {
+            margin-right: 0.5rem;
+          }
+        }
+      }
+    }
+  }
+}

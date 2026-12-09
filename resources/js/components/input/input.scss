@@ -1,0 +1,100 @@
+@import '../../../sass/variables';
+
+.form-input {
+  position: relative;
+  .fa-solid.fa-trash {
+    position: absolute;
+    right: -1.527rem;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    color: $blue-dark !important;
+    font-size: $font-size-19;
+    width: 15.17px;
+    height: 19.5px;
+    margin-right: 0 !important;
+  }
+  h3 {
+    font-family: $font-family-barlow;
+    font-size: $font-size-base;
+    font-weight: $font-weight-500;
+  }
+  p {
+    font-family: $font-family-barlow;
+    font-size: $font-size-base;
+    font-weight: $font-weight-500;
+    margin-bottom: 0.25rem;
+  }
+  input {
+    width: 100%;
+    height: 2.5rem;
+    padding: 0.438rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+    transition: all 0.15s ease;
+    &::placeholder {
+      font-style: italic;
+      color: $grey-lighter-dark;
+    }
+    &:focus {
+      outline: none;
+      border: 1px solid $blue-dark;
+      + .label {
+        color: $blue;
+        font-size: 0.75rem;
+        font-weight: 400;
+        line-height: 1rem;
+        top: 0.5rem;
+      }
+    }
+    &.input-no-arrows {
+      font-size: 0.938rem;
+    }
+    &.input-no-arrows::-webkit-inner-spin-button,
+    &.input-no-arrows::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    &.input-no-arrows {
+      -moz-appearance: textfield; /* For Firefox */
+    }
+  }
+  input[type='text'] {
+    font-size: $font-size-15;
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-400;
+    line-height: $line-height-18;
+  }
+  .input-icon-wrapper {
+    position: absolute;
+    top: 0.625rem;
+  }
+  .form-input-password-container {
+    position: relative;
+    button {
+      position: absolute;
+      top: 0.063rem;
+      background: transparent;
+      right: 0.438rem;
+      border: none;
+      height: 2.375rem;
+      cursor: pointer;
+      transform: translateX(2px);
+    }
+  }
+}
+
+.error-wrapper {
+  position: absolute;
+  left: 0;
+  .error-color {
+    color: $red;
+  }
+}
+
+@media only screen and (max-width: 29.375rem) {
+  //470px
+  .fa-solid.fa-trash {
+    right: -1.152rem !important;
+  }
+}

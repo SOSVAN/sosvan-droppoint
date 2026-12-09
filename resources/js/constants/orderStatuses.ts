@@ -1,0 +1,8 @@
+export enum OrderStatuses {
+  PENDING = 'PENDING',
+  READY = 'READY',
+  RESERVED = 'RESERVED',
+  IN_TRANSIT = 'IN_TRANSIT',
+  DELIVERED = 'DELIVERED',
+  COLLECTED = 'COLLECTED',
+}

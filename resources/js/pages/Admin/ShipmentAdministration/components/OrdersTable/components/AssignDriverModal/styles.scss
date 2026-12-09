@@ -1,0 +1,263 @@
+@import '../../../../../../../../sass/variables';
+
+.assign-driver-modal-body {
+  padding: 1.563rem;
+  font-family: $font-family-barlow;
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-divider {
+      width: 100%;
+      border: 1px solid $light-gray;
+      margin: 1.563rem 0px;
+    }
+    .assign-driver-information-wrapper {
+      display: flex;
+      margin-bottom: 0.938rem;
+      .assign-driver-information-name {
+        width: 100%;
+        max-width: 9.375rem;
+        font-weight: $font-weight-500;
+        font-size: $font-size-15;
+        line-height: $line-height-18;
+      }
+      span {
+        width: 100%;
+        max-width: 18.75rem;
+      }
+    }
+    .assign-driver-modal-main-content {
+      height: 18.75rem;
+      overflow: scroll;
+      overflow-y: auto;
+      overflow-x: hidden;
+      .driver-list {
+        padding: 0;
+        .driver-list-item {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          height: 3.75rem;
+          font-size: $font-size-15;
+          line-height: $line-height-18;
+          .driver-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+          }
+          .driver-avatar-assigned {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            border: 3px solid $blue-dark;
+          }
+          .driver {
+            font-weight: $font-weight-500;
+          }
+          .driver-credentials {
+            font-weight: $font-weight-400;
+            span:nth-child(2) {
+              margin-left: 1.063rem;
+            }
+          }
+          .assign-driver-button {
+            background-color: $blue-dark;
+            margin-right: 1.25rem;
+            margin-left: 0.625rem;
+          }
+          .cancel-driver-button {
+            background: $white;
+            font-family: $font-family-barlow;
+            font-weight: $font-weight-700;
+            font-size: $font-size-base;
+            color: $blue-dark;
+            border: 1px solid $blue-dark;
+            margin-right: 1.25rem;
+            margin-left: 0.625rem;
+          }
+        }
+      }
+      .no-drivers-messege {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        margin-top: 2.813rem;
+        border: 1px solid $grey;
+        border-radius: 6px;
+        height: 4.375rem;
+        align-items: center;
+        p {
+          $line-height-21: 1.313rem;
+          color: $blue-dark;
+          font-size: $font-size-22;
+          font-weight: $font-weight-500;
+        }
+      }
+    }
+    .assign-driver-modal-bottom-buttons {
+      display: flex;
+      justify-content: space-evenly;
+      padding-top: 0.625rem;
+    }
+  }
+  .assign-driver-success-response {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-500;
+    font-size: $font-size-base;
+    line-height: $line-height-18;
+    img {
+      width: 50px;
+      height: 50px;
+    }
+    p {
+      margin-top: 1.563rem;
+      margin-bottom: 2.188rem;
+      width: 14.375rem;
+      text-align: center;
+    }
+  }
+}
+
+.disabled-driver-selection {
+  opacity: 0.3;
+}
+
+.enabled-driver-selection {
+  opacity: 1;
+}
+
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content {
+      margin: 0 auto;
+      width: 100%;
+    }
+  }
+}
+.border {
+  width: 100%;
+  border: 1px solid $white;
+}
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content::-webkit-scrollbar {
+      width: 0.688rem;
+    }
+  }
+}
+
+/* Track */
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content::-webkit-scrollbar-track {
+      background: transparent;
+      border-radius: 0.188rem;
+    }
+  }
+}
+
+/* Handle */
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content::-webkit-scrollbar-thumb {
+      background: $blue-dark;
+      border-radius: 0.188rem;
+      border-right: 0.375rem $white solid;
+    }
+  }
+}
+
+/* Handle on hover */
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content::-webkit-scrollbar-thumb:hover {
+      background: $blue-dark;
+    }
+  }
+}
+
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content::-webkit-scrollbar-track-piece:end {
+      background: $white;
+      border-right: 0.375rem $white solid;
+    }
+  }
+}
+
+.assign-driver-modal-body {
+  .assign-driver-main-wrapper {
+    .assign-driver-modal-main-content::-webkit-scrollbar-track-piece:start {
+      background: $white;
+      border-right: 0.375rem $white solid;
+    }
+  }
+}
+
+@media only screen and (max-width: 36.25rem) {
+  //580px
+  .assign-driver-modal-body {
+    .assign-driver-main-wrapper {
+      .assign-driver-modal-main-content {
+        .driver-list {
+          .driver-list-item {
+            .driver-credentials {
+              display: none;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 30rem) {
+  //480px
+  .assign-driver-modal-body {
+    .assign-driver-main-wrapper {
+      .assign-driver-modal-main-content {
+        .driver-list {
+          .driver-list-item {
+            .driver-avatar {
+              margin-right: 0.938rem;
+            }
+          }
+        }
+      }
+      .assign-driver-modal-bottom-buttons {
+        justify-content: space-between;
+        button:nth-child(1) {
+          width: 6.875rem;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 24.063rem) {
+  //385px
+  .assign-driver-modal-body {
+    .assign-driver-main-wrapper {
+      .assign-driver-modal-bottom-buttons {
+        button:nth-child(2) {
+          width: 8.125rem;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 21.563rem) {
+  //345px
+  .assign-driver-modal-body {
+    .assign-driver-main-wrapper {
+      .assign-driver-modal-bottom-buttons {
+        button:nth-child(1) {
+          width: 5.313rem;
+        }
+      }
+    }
+  }
+}

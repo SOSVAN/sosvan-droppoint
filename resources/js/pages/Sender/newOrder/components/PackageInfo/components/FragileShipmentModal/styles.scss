@@ -1,0 +1,12 @@
+@import '../../../../../../../../sass/variables';
+
+.fragile-shipment-modal-content {
+  padding: 1rem 1.875rem 1.875rem 1.875rem;
+  font-size: $font-size-base;
+  font-family: $font-family-barlow;
+  font-weight: $font-weight-400;
+  line-height: $line-height-21;
+  p:nth-child(2) {
+    margin-top: 2.5rem;
+  }
+}

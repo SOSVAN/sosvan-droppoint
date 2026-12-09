@@ -1,0 +1,103 @@
+@import '../../../../../../sass/variables';
+
+.card-order-information-content {
+  max-width: 48.875rem; //782px
+  .order-information-content {
+    padding: 0.938rem;
+    .title-wrapper {
+      display: flex;
+      height: 2.313rem;
+      .title {
+        font-size: $font-size-base;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+      }
+    }
+    .flex-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      .data-title-wrapper {
+        display: flex;
+        align-items: center;
+        height: 2.75rem;
+        .data-title {
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-500;
+          color: $blue-dark;
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          
+          .delivery-type-icon {
+            width: 1.25rem;
+            height: 1.25rem;
+            object-fit: contain;
+          }
+        }
+      }
+      .data {
+        font-size: $font-size-15;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-400;
+        color: $grey-dark;
+        line-height: $line-height-18;
+        margin-bottom: 0.75rem;
+        .span-wrapper {
+          margin-left: 0.313rem;
+        }
+      }
+      .shipment-description {
+        width: 16.25rem; //260px
+        font-size: $font-size-15;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-400;
+        color: $grey-dark;
+        line-height: $line-height-18;
+        margin-bottom: 0.75rem;
+      }
+      .additional-shipment-info {
+        display: flex;
+        width: 9.375rem;
+        height: 1.875rem;
+        align-items: center;
+        margin-top: 0.5rem;
+        img {
+          margin-right: 0.625rem;
+        }
+        span {
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-400;
+          color: $grey-dark;
+          line-height: $line-height-18;
+        }
+      }
+    }
+  }
+}
+.left-side-wrapper {
+  width: 15.625rem; //250px
+}
+
+@media only screen and (max-width: 545px) {
+  .card-order-information-content {
+    .order-information-content {
+      .title-wrapper {
+        margin-top: -0.688rem;
+      }
+      .flex-container {
+        .shipment-description {
+          width: 100%;
+        }
+        .additional-shipment-info {
+          flex-wrap: wrap;
+        }
+      }
+    }
+  }
+  .left-side-wrapper {
+    width: 100%;
+  }
+}

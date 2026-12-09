@@ -1,0 +1,110 @@
+@import '../../../sass/variables';
+
+.checkbox-component {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+
+  label {
+    margin-left: 15px;
+  }
+  input[type='checkbox'] {
+    appearance: none;
+    width: 1rem;
+    height: 1rem;
+    border: 0.125rem solid #dedede;
+    border-radius: 0.25rem;
+    background-color: $white;
+    position: relative;
+    outline: none;
+    cursor: pointer;
+
+    &:checked:after {
+      content: '';
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 0.25rem;
+      background-color: $red;
+      border: 0.125rem solid $red;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &:checked:before {
+      content: '✔';
+      font-size: 10px;
+      color: $white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      width: unset;
+      height: unset;
+    }
+  }
+}
+
+.checkbox-text-container {
+  width: 95%;
+
+  label {
+    margin-left: unset;
+    display: block;
+  }
+}
+
+.checkbox-text {
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+.grey-Checkbox-component {
+  input[type='checkbox'] {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.063rem solid $grey-lighter-dark;
+    border-radius: 0.188rem;
+    position: relative;
+    outline: none;
+    cursor: pointer;
+    appearance: none;
+
+    &:checked:after {
+      content: '';
+      display: block;
+      width: 1.25rem;
+      height: 1.25rem;
+      border-radius: 0.25rem;
+      background-color: $blue-dark;
+      border: 0.125rem solid $blue-dark;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &:checked:before {
+      content: '✔';
+      font-size: 10px;
+      color: $white;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 1;
+      width: unset;
+      height: unset;
+    }
+  }
+  .checkbox-text-container {
+    color: $grey-dark;
+    font-family: $font-family-barlow;
+    font-size: $font-size-15;
+    font-weight: $font-weight-400;
+  }
+}

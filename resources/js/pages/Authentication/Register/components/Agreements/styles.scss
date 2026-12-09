@@ -1,0 +1,21 @@
+@import '../../../../../../sass/variables';
+
+.register-form-checkbox {
+  .checkbox-component:first-child {
+    p {
+      font-weight: $font-weight-500;
+      font-family: $font-family-barlow;
+      font-size: $font-size-15;
+      line-height: $line-height-18;
+    }
+  }
+  .register-form-checkbox-text {
+    font-weight: $font-weight-400;
+    font-family: $font-family-barlow;
+    font-size: $font-size-15;
+    line-height: $line-height-18;
+    a {
+      text-decoration: none;
+    }
+  }
+}

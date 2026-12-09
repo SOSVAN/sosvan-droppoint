@@ -1,0 +1,92 @@
+@import '../../../../../../../../sass/variables';
+
+.orders-information-modal-body {
+  padding: 1.563rem;
+  font-family: $font-family-barlow;
+  height: 36.375rem;
+  overflow: scroll;
+  overflow-y: auto;
+  overflow-x: hidden;
+  .orders-information-modal-divider {
+    width: 100%;
+    border: 1px solid $light-gray;
+    margin: 1.563rem 0px;
+  }
+  .orders-information-wrapper {
+    display: flex;
+    margin-bottom: 0.938rem;
+    .orders-information-name {
+      width: 100%;
+      max-width: 9.375rem;
+      font-weight: $font-weight-500;
+      font-size: $font-size-15;
+      line-height: $line-height-18;
+    }
+    span {
+      width: 100%;
+      max-width: 18.75rem;
+    }
+  }
+  .shipment-code-wrapper {
+    width: 100%;
+    height: 3.375rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 6px;
+    background-color: $light-blue;
+    margin-top: 1.25rem;
+  }
+}
+
+.driver-title {
+  text-align: center;
+  font-family: $font-family-barlow;
+  font-weight: $font-weight-500;
+  font-size: $font-size-15;
+  line-height: $line-height-18;
+  margin-bottom: 1.25rem;
+}
+.drop-point-code-wrapper {
+  margin-top: 1.375rem;
+}
+
+.orders-info-modal-body {
+  margin: 0 auto;
+  width: 100%;
+}
+.border {
+  width: 100%;
+  border: 1px solid $white;
+}
+.orders-info-modal-body::-webkit-scrollbar {
+  width: 0.688rem;
+}
+
+/* Track */
+.orders-info-modal-body::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 0.188rem;
+  margin: 1.25rem;
+}
+
+/* Handle */
+.orders-info-modal-body::-webkit-scrollbar-thumb {
+  background: $blue-dark;
+  border-radius: 0.188rem;
+  border-right: 0.375rem $white solid;
+}
+
+/* Handle on hover */
+.orders-info-modal-body::-webkit-scrollbar-thumb:hover {
+  background: $blue-dark;
+}
+.orders-info-modal-body::-webkit-scrollbar-track-piece:end {
+  background: $white;
+  border-right: 0.375rem $white solid;
+}
+
+.orders-info-modal-body::-webkit-scrollbar-track-piece:start {
+  background: $white;
+  border-right: 0.375rem $white solid;
+}

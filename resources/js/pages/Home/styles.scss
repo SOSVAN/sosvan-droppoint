@@ -1,0 +1,922 @@
+@import '../../../sass/variables';
+
+.home-page-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0 1rem 2rem 1rem;
+}
+
+// Hero layout sekcija
+.hero-layout {
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  
+  .video-section {
+    width: 100%;
+    max-width: 600px;
+    margin-bottom: 2rem;
+  }
+  
+  .user-type-cards {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: stretch;
+    gap: 2rem;
+    width: 100%;
+    max-width: 600px;
+    padding: 0;
+    margin: 0;
+  }
+}
+
+// Video sekcija - Responsive
+.video-section {
+  width: 100%;
+  max-width: 600px;
+  position: relative;
+  
+  .home-video {
+    width: 100%;
+    height: 0;
+    padding-bottom: 56.25%;
+    position: relative;
+    border-radius: clamp(1rem, 2vw, 2rem);
+    box-shadow: 0 clamp(8px, 1.5vw, 15px) clamp(20px, 4vw, 40px) rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    
+    iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: clamp(1rem, 2vw, 2rem);
+    }
+    
+    &:hover {
+      transform: translateY(clamp(-4px, -1vw, -8px));
+      box-shadow: 0 clamp(12px, 2vw, 20px) clamp(30px, 5vw, 50px) rgba(0, 0, 0, 0.25);
+    }
+  }
+}
+
+.user-type-cards {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2rem;
+  width: 100%;
+  max-width: 600px;
+  padding: 0;
+  margin: 0;
+}
+
+.user-type-card {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  background: $white;
+  font-family: $font-family-barlow;
+  font-weight: $font-weight-600;
+  font-size: $font-size-18;
+  color: $dark;
+  border: 2px solid #e9ecef;
+  box-shadow: 0 clamp(6px, 1.5vw, 12px) clamp(15px, 4vw, 35px) rgba(0, 0, 0, 0.18);
+  border-radius: clamp(1rem, 2vw, 2rem);
+  height: auto;
+  min-height: 160px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease, background 0.3s ease;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  
+  @media screen and (max-width: 768px) {
+    width: 100%;
+    max-width: 100%;
+    min-height: 120px;
+  }
+  
+  &:hover {
+    transform: translateY(clamp(-4px, -1vw, -12px));
+    box-shadow: 0 clamp(10px, 2vw, 20px) clamp(25px, 5vw, 55px) rgba(0, 0, 0, 0.25);
+    border-color: #dc3545;
+    background: #f8f9fa;
+  }
+  
+  img {
+    display: block;
+    margin: 0 auto;
+    width: clamp(60px, 12vw, 140px);
+    height: clamp(60px, 12vw, 140px);
+    object-fit: contain;
+    transition: transform 0.3s ease;
+    filter: drop-shadow(0 clamp(2px, 0.5vw, 4px) clamp(3px, 1vw, 6px) rgba(0, 0, 0, 0.15));
+  }
+  
+  &:hover img {
+    transform: scale(1.15);
+  }
+  
+  p {
+    margin-top: clamp(1rem, 2vw, 2.5rem);
+    color: $dark;
+    font-size: clamp(14px, 3vw, 24px);
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-700;
+    line-height: 1.2;
+    text-align: center;
+    transition: color 0.3s ease;
+    letter-spacing: 0.3px;
+  }
+  
+  &:hover p {
+    color: #dc3545;
+  }
+}
+
+// Google Maps sekcija
+.maps-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 4rem auto 0 auto;
+  
+  .maps-header {
+    text-align: center;
+    margin-bottom: 2rem;
+    
+    h2 {
+      font-family: $font-family-barlow;
+      font-weight: 700;
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.2;
+      color: $dark;
+      margin: 0 0 1rem 0;
+    }
+    
+    p {
+      font-family: $font-family-barlow;
+      font-weight: 400;
+      font-size: clamp(16px, 2vw, 20px);
+      line-height: 1.5;
+      color: $dark;
+      margin: 0;
+      opacity: 0.8;
+    }
+  }
+  
+  .map-container {
+    width: 100%;
+    height: 500px;
+    border-radius: clamp(1rem, 2vw, 2rem);
+    box-shadow: 0 clamp(8px, 1.5vw, 15px) clamp(20px, 4vw, 40px) rgba(0, 0, 0, 0.15);
+    overflow: hidden;
+    position: relative;
+    
+    @media screen and (max-width: 768px) {
+      height: 460px;
+    }
+    
+    .google-map {
+      width: 100%;
+      height: 100%;
+      border: none;
+      touch-action: pan-x pan-y;
+    }
+  }
+}
+
+// Price images sekcija po korteliu
+.price-images {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: 1200px;
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+
+  .price-image {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+    object-fit: contain;
+    background: #fff;
+  }
+
+  .price-image-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    
+    .price-image {
+      width: 100%;
+      max-width: 1200px;
+      height: auto;
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+      object-fit: contain;
+      background: #fff;
+    }
+    
+    .chat-button {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-family: $font-family-barlow;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(220, 53, 69, 0.3);
+      transition: all 0.3s ease;
+      z-index: 10;
+      
+      &:hover {
+        background: darken(#dc3545, 10%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(220, 53, 69, 0.4);
+      }
+      
+      &:active {
+        transform: translateY(0);
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    gap: 1.25rem;
+    width: 100vw;
+    max-width: 100vw;
+    margin-left: calc(-50vw + 50%);
+    margin-right: calc(-50vw + 50%);
+    padding: 0 1rem;
+    
+    .price-image {
+      width: 100%;
+      max-width: 100%;
+      border-radius: 16px;
+    }
+    
+    .price-image-container {
+      width: 100%;
+      max-width: 100%;
+      
+      .price-image {
+        width: 100%;
+        max-width: 100%;
+        border-radius: 16px;
+      }
+      
+      .chat-button {
+        bottom: 5px;
+        right: 5px;
+        padding: 6px 8px;
+        font-size: 8px;
+        border-radius: 4px;
+      }
+    }
+  }
+}
+
+.business-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 3rem auto 0 auto;
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 40px;
+  background: #f5f5f5;
+  border-radius: 16px;
+
+  @media screen and (max-width: 1024px) {
+    grid-template-columns: 1fr 360px;
+    gap: 32px;
+  }
+
+  @media screen and (max-width: 768px) {
+    grid-template-columns: 1fr;
+    padding: 16px 0.75rem;
+  }
+
+  .business-left {
+    text-align: center;
+    h2 {
+      font-family: $font-family-barlow;
+      font-weight: 700;
+      font-size: clamp(28px, 3.8vw, 56px);
+      line-height: 1.1;
+      color: #000;
+      margin: 0 0 16px 0;
+    }
+
+    h3 {
+      font-family: $font-family-barlow;
+      font-weight: 700;
+      font-size: clamp(18px, 2.2vw, 28px);
+      color: #000;
+      margin: 0 0 18px 0;
+    }
+
+    ul {
+      margin: 0 auto 18px auto;
+      padding: 0;
+      list-style-position: inside;
+      color: #000;
+      text-align: center;
+      li {
+        font-family: $font-family-barlow;
+        font-size: clamp(16px, 1.4vw, 20px);
+        line-height: 1.5;
+        margin-bottom: 10px;
+        font-weight: 700;
+      }
+    }
+
+    .business-summary {
+      font-family: $font-family-barlow;
+      font-size: clamp(16px, 1.4vw, 20px);
+      color: #000;
+      margin-top: 8px;
+      font-weight: 700;
+    }
+  }
+
+  .business-right {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+
+    .founder-photo img {
+      width: 100%;
+      max-width: 320px;
+      height: auto;
+      display: block;
+    }
+
+    .founder-info {
+      text-align: center;
+      color: #000;
+      .founder-role {
+        font-weight: 700;
+      }
+      .founder-name {
+        opacity: 0.9;
+        font-weight: 700;
+      }
+    }
+
+    .business-cta {
+      display: inline-block;
+      background: #dc3545;
+      color: #fff;
+      padding: 14px 26px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-family: $font-family-barlow;
+      font-weight: 600;
+      transition: background 0.2s ease;
+      &:hover {
+        background: darken(#dc3545, 8%);
+      }
+    }
+  }
+}
+
+.mission-section {
+  width: 100%;
+  max-width: 1200px;
+  margin: 2rem auto 0 auto;
+  padding: 24px;
+  background: #f5f5f5;
+  border-radius: 16px;
+  display: grid;
+  grid-template-columns: 1fr 80px 1.8fr; // left | arrows | right
+  gap: 32px;
+
+  .mission-left, .mission-right {
+    color: #000;
+    font-family: $font-family-barlow;
+    font-weight: 700;
+  }
+
+  .mission-left {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .mission-arrows {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 10px 0;
+    .arrow {
+      width: 52px;
+      aspect-ratio: 1;
+      display: block;
+      svg { width: 100%; height: 100%; display: block; }
+    }
+  }
+
+  .mission-right {
+    display: grid;
+    gap: 14px;
+    text-align: center;
+  }
+
+  .mission-paragraph {
+    font-size: clamp(16px, 1.6vw, 22px);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  @media screen and (max-width: 768px) {
+    padding: 16px 12px;
+    grid-template-columns: 1fr;
+    .mission-arrows { 
+      flex-direction: row; 
+      justify-content: center; 
+      align-items: center;
+      .arrow svg { transform: rotate(90deg); }
+    }
+  }
+}
+
+// Klausk Raimio sekcija
+.ask-raimi {
+  background-color: transparent;
+  padding: 60px 0;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  @media screen and (max-width: 768px) {
+    padding: 40px 0;
+  }
+  
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  &__wrap {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  &__header {
+    text-align: center;
+    margin-bottom: 40px;
+    
+    @media screen and (max-width: 768px) {
+      margin-bottom: 30px;
+    }
+  }
+  
+  &__title {
+    h4 {
+      font-family: $font-family-barlow;
+      font-style: normal;
+      font-weight: 600;
+      font-size: 36px;
+      line-height: 43px;
+      color: $white;
+      margin-bottom: 20px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      
+      @media screen and (max-width: 768px) {
+        font-size: 28px;
+        line-height: 34px;
+        margin-bottom: 15px;
+      }
+    }
+  }
+  
+  &__intro {
+    p {
+      font-family: $font-family-barlow;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 18px;
+      line-height: 24px;
+      color: $white;
+      margin: 0;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+      
+      @media screen and (max-width: 768px) {
+        font-size: 16px;
+        line-height: 22px;
+      }
+    }
+  }
+
+  &__main-content {
+    display: flex;
+    gap: 100px;
+    align-items: flex-start;
+    margin-bottom: 60px;
+    
+    @media screen and (max-width: 1024px) {
+      gap: 40px;
+    }
+    
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+  }
+
+  &__content-left {
+    flex: 1;
+    min-width: 0;
+    max-width: 900px;
+
+    @media screen and (max-width: 768px) {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+
+  &__content-right {
+    flex: 0 0 500px;
+    
+    @media screen and (max-width: 1024px) {
+      flex: 0 0 400px;
+    }
+    
+    @media screen and (max-width: 768px) {
+      flex: none;
+      width: 100%;
+      max-width: 100%;
+      order: -1;
+    }
+  }
+
+  &__photo-questions {
+    text-align: center;
+    width: 100%;
+    
+    img {
+      width: 100%;
+      max-width: 500px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      
+      @media screen and (max-width: 1024px) {
+        max-width: 400px;
+      }
+      
+      @media screen and (max-width: 768px) {
+        max-width: 100%;
+        width: 100%;
+        margin: 0;
+        border-radius: 8px;
+      }
+    }
+  }
+  
+  &__questions {
+    margin-bottom: 30px;
+    width: 100%;
+    
+    @media screen and (max-width: 768px) {
+      margin-bottom: 25px;
+      width: 100%;
+      max-width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+  }
+  
+  &__question {
+    background: white;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    width: 100%;
+
+    @media screen and (max-width: 768px) {
+      width: 100%;
+      max-width: 100%;
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    &:last-child {
+      margin-bottom: 0;
+    }
+
+    &--active {
+      .ask-raimi__question-content {
+        max-height: none;
+        height: auto;
+        padding: 20px;
+        border-top: 1px solid #eee;
+        overflow: visible;
+      }
+
+      .ask-raimi__question-title {
+        &:after {
+          transform: rotate(45deg);
+        }
+      }
+    }
+  }
+  
+  &__question-title {
+    padding: 20px;
+    font-family: $font-family-barlow;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 20px;
+    color: $dark;
+    cursor: pointer;
+    position: relative;
+    user-select: none;
+    
+    @media screen and (max-width: 768px) {
+      padding: 15px;
+      font-size: 15px;
+      line-height: 19px;
+      text-align: center;
+    }
+
+    &:hover {
+      background-color: #f8f9fa;
+    }
+
+    &:after {
+      content: "+";
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 24px;
+      font-weight: 300;
+      color: #dc3545;
+      transition: transform 0.3s ease;
+      
+      @media screen and (max-width: 768px) {
+        right: 15px;
+        font-size: 20px;
+      }
+    }
+  }
+  
+  &__question-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    padding: 0 20px;
+    
+    @media screen and (max-width: 768px) {
+      padding: 0 15px;
+      text-align: left;
+    }
+
+    p {
+      font-family: $font-family-barlow;
+      font-style: normal;
+      font-weight: 400;
+      font-size: 15px;
+      line-height: 22px;
+      color: $dark;
+      margin: 0 0 15px 0;
+      text-align: left;
+      
+      @media screen and (max-width: 768px) {
+        font-size: 14px;
+        line-height: 20px;
+        margin: 0 0 12px 0;
+        text-align: left;
+      }
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    a {
+      color: #dc3545;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  
+  &__actions {
+    text-align: center;
+  }
+
+  &__view-all {
+    display: inline-block;
+    background: #dc3545;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-family: $font-family-barlow;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 16px;
+    line-height: 19px;
+    transition: background-color 0.3s ease;
+    
+    @media screen and (max-width: 768px) {
+      padding: 12px 25px;
+      font-size: 15px;
+    }
+
+    &:hover {
+      background: darken(#dc3545, 10%);
+    }
+  }
+}
+
+// Kontaktų sekcija
+.ask-raimi__contacts-clean {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 100%;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid #e9ecef;
+  padding-top: 40px;
+  margin-top: 40px;
+  gap: 30px;
+  
+  @media screen and (max-width: 768px) {
+    gap: 25px;
+    padding-top: 30px;
+    margin-top: 30px;
+  }
+  
+  .contacts-info {
+    display: flex;
+    flex-direction: row;
+    gap: 40px;
+    align-items: center;
+    
+    @media screen and (max-width: 768px) {
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .contact-info-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      transition: transform 0.2s ease;
+      
+      @media screen and (max-width: 768px) {
+        gap: 10px;
+        padding: 8px 0;
+      }
+      
+      &:hover {
+        transform: translateY(-2px);
+      }
+      
+      .icon-svg {
+        width: 32px;
+        height: 32px;
+        display: inline-block;
+        flex-shrink: 0;
+        opacity: 0.9;
+        transition: opacity 0.2s ease, transform 0.2s ease;
+        
+        @media screen and (max-width: 768px) {
+          width: 28px;
+          height: 28px;
+        }
+        
+        svg {
+          width: 100%;
+          height: 100%;
+          display: block;
+        }
+      }
+      
+      a {
+        font-family: $font-family-barlow;
+        font-style: normal;
+        font-weight: 600;
+        font-size: 20px;
+        line-height: 24px;
+        color: $white;
+        text-decoration: none;
+        transition: color 0.3s ease;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        
+        @media screen and (max-width: 768px) {
+          font-size: 18px;
+          line-height: 22px;
+        }
+        
+        &:hover {
+          & + .icon-svg {
+            opacity: 1;
+            transform: scale(1.1);
+          }
+        }
+      }
+      
+      &.facebook-contact:hover a {
+        color: #1877f2;
+      }
+      
+      &.email-contact:hover a {
+        color: #6b7280;
+      }
+      
+      &.phone-contact:hover a {
+        color: #059669;
+      }
+    }
+  }
+  
+  .contacts-photo-clean {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    
+    img {
+      max-width: 250px;
+      width: 250px;
+      height: 250px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center;
+      border: 4px solid #f8f9fa;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+      
+      @media screen and (max-width: 768px) {
+        max-width: 200px;
+        width: 200px;
+        height: 200px;
+      }
+    }
+  }
+}
+
+// Loading spinner
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+} 

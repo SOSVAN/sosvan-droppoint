@@ -1,0 +1,23 @@
+@import '../../../../../../sass/variables';
+
+.cancel-confirmation-modal {
+  div {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 1rem;
+
+    p {
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: $font-size-16;
+      font-weight: $font-weight-500;
+    }
+  }
+  .cancel-confirmation-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+}

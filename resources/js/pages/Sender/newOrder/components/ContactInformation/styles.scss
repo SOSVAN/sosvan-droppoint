@@ -1,0 +1,62 @@
+@import '../../../../../../sass/variables';
+
+.contact-information-card {
+  width: 23.5rem;
+  .card-contact-content {
+    padding: 0.938rem;
+    .title-wrapper {
+      display: flex;
+      height: 2.313rem;
+      .title {
+        font-size: $font-size-base;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+      }
+    }
+    .input-wrapper {
+      .data-title-wrapper {
+        display: flex;
+        height: 3.938rem;
+        align-items: center;
+        .data-title {
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-500;
+          color: $blue-dark;
+        }
+      }
+      .data-subtitle-wrapper {
+        margin-bottom: 0.813rem;
+        .data-subtitle {
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-400;
+          line-height: $line-height-18;
+        }
+      }
+      .input-component-wrapper {
+        position: relative;
+        .phone-prefix {
+          position: absolute;
+          top: 0.688rem;
+          left: 2.5rem;
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-400;
+          line-height: $line-height-18;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 34.063rem) {
+  //545px
+  .contact-information-card {
+    .card-contact-content {
+      .title-wrapper {
+        margin-top: -0.688rem;
+      }
+    }
+  }
+}

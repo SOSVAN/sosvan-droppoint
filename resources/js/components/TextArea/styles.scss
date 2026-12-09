@@ -1,0 +1,33 @@
+@import '../../../sass/variables';
+
+.text-area-wrapper {
+  position: relative;
+  textarea {
+    height: 100%;
+    width: 100%;
+    min-height: 2.5rem;
+    border: 1px solid #cacaca;
+    border-radius: 0.5rem;
+    outline: none;
+    padding: 0.563rem;
+    resize: none;
+    overflow: hidden;
+    &::placeholder {
+      font-style: italic;
+      color: $grey-lighter-dark;
+    }
+    &:focus {
+      outline: none;
+      border: 1px solid $blue-dark;
+    }
+  }
+}
+
+.teaxtare-error-wrapper {
+  position: absolute;
+  left: 0;
+  bottom: -0.938rem;
+  .error-color {
+    color: $red;
+  }
+}

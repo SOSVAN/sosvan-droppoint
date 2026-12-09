@@ -1,0 +1,218 @@
+@import '../../../../../sass/variables';
+
+.header-mobile-dropdown-container {
+  display: none;
+  .header-mobile-dropdown-button {
+    border: none;
+    background: transparent;
+  }
+  .header-mobile-dropdown-content {
+    z-index:10;
+    position: fixed;
+    background-color: $white;
+    width: 100vw;
+    height: 100vh;
+    left: 0;
+    top: 0;
+    overflow: hidden;
+    z-index: 3;
+    .mobile-dropdown-header {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.625rem 1.25rem;
+      .dropdown-sosvan-logo {
+        width: 85px;
+        height: 66px;
+      }
+      .header-mobile-dropdown-close-button {
+        border: none;
+        background: transparent;
+      }
+    }
+    .mobile-dropdown-buttons-wrapper {
+      display: flex;
+      justify-content: center;
+      padding: 0.938rem;
+      align-items: center;
+      flex-direction: column;
+      width: 100%;
+      row-gap: 1.25rem;
+      margin-top: 2.188rem;
+      .dropdown-content {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        .divider {
+          width: 100%;
+          height: 1px;
+          border: 1px solid $light-gray;
+          margin-top: 0.5rem;
+          margin-bottom: 0.5rem;
+        }
+        .language-select-content {
+          position: relative;
+          width: 100%;
+          .language-select-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            margin-top: 0.625rem;
+            .select-language-text {
+              font-size: $font-size-base;
+              font-family: $font-family-barlow;
+              font-weight: $font-weight-500;
+            }
+            .left-side-content {
+              .locale-image {
+                width: 35px;
+                height: 20px;
+                margin-top: -0.188rem;
+              }
+              .current-user-language {
+                font-size: $font-size-base;
+                font-family: $font-family-barlow;
+                font-weight: $font-weight-500;
+              }
+              .arrow-down-icon {
+                margin-left: 0.313rem;
+              }
+            }
+          }
+        }
+      }
+      .mobile-additional-buttons {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        margin-top: 1rem;
+        
+        .mobile-app-link-button {
+          background: #5D737E;
+          border: 1px solid #5D737E;
+          color: white;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          border-radius: 6px;
+        }
+        
+        .mobile-app-link-button:hover {
+          background: #4a5d66;
+          border-color: #4a5d66;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(93, 115, 126, 0.3);
+        }
+        
+        .mobile-business-account-button {
+          background: #dc2626;
+          border: 1px solid #dc2626;
+          color: white;
+          font-weight: 600;
+          transition: all 0.3s ease;
+          border-radius: 6px;
+        }
+        
+        .mobile-business-account-button:hover {
+          background: #b91c1c;
+          border-color: #b91c1c;
+          transform: translateY(-1px);
+          box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+        }
+      }
+    }
+    // auth
+    .auth-user-dropdown-container {
+      width: 100%;
+      padding: 0.938rem;
+      margin-top: 0.938rem;
+      .user-avatar {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        margin-right: 0.938rem;
+      }
+      .user-name-surname-wrapper {
+        font-size: $font-size-base;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+      }
+      .dropdown-border-divider {
+        width: 100%;
+        border: 1px solid $light-gray;
+        margin-top: 1.25rem;
+        margin-bottom: 1.25rem;
+      }
+      .dropdown-user-type-button {
+        margin-top: 1.563rem;
+        margin-bottom: 1.563rem;
+        .button-image {
+          margin-right: 0.625rem;
+        }
+      }
+      .auth-dropdown-content {
+        position: relative;
+        ul {
+          padding: 0;
+          li {
+            font-size: $font-size-base;
+            font-family: $font-family-barlow;
+            font-weight: $font-weight-500;
+            .arrow-right-icon {
+              float: right;
+              margin-top: 0.25rem;
+            }
+          }
+        }
+        .user-locale-select-wrapper {
+          float: right;
+          .user-locale-image {
+            width: 35px;
+            height: 20px;
+            margin-top: -0.188rem;
+          }
+        }
+      }
+    }
+  }
+}
+
+.language-select-dropdown {
+  position: absolute;
+  background: white;
+  width: 5.938rem;
+  padding: 0.313rem;
+  top: 1.375rem;
+  right: 0.313rem;
+  text-align: center;
+  border-radius: 0.375rem;
+  border-radius: 0.625rem;
+  box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+  ul {
+    margin: 0.5rem 0rem;
+    padding: 0;
+    li {
+      .image-language {
+        width: 35px;
+        height: 25px;
+      }
+      .language-border-divider {
+        width: 100%;
+        border: 1px solid $light-gray;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+      }
+    }
+  }
+}
+
+.unauth-language-dropdown {
+  margin-top: 0.688rem;
+}
+
+@media only screen and (max-width: 41.563rem) {
+  // 665px
+  .header-mobile-dropdown-container {
+    display: block;
+  }
+}

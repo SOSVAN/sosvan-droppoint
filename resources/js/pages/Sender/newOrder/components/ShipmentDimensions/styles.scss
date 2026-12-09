@@ -1,0 +1,79 @@
+@import '../../../../../../sass/variables';
+
+.dimensions-card {
+  width: 45.25rem;
+  .card-dimensions-content {
+    padding: 0.938rem;
+    .title-wrapper {
+      display: flex;
+      height: 2.313rem;
+      .title {
+        font-size: $font-size-base;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+      }
+    }
+    .flex-container {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      column-gap: 1.438rem;
+      .input-wrapper {
+        .data-title-wrapper {
+          display: flex;
+          height: 3.938rem;
+          align-items: center;
+          .data-title {
+            font-size: $font-size-15;
+            font-family: $font-family-barlow;
+            font-weight: $font-weight-500;
+            color: $blue-dark;
+          }
+        }
+        .data-subtitle-wrapper {
+          margin-bottom: 0.813rem;
+          .data-subtitle {
+            font-size: $font-size-15;
+            font-family: $font-family-barlow;
+            font-weight: $font-weight-400;
+            line-height: $line-height-18;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 71.188rem) {
+  //1139px
+  .dimensions-card {
+    width: 23.5rem; //376px
+    .card-dimensions-content {
+      .flex-container {
+        flex-wrap: wrap;
+        .input-wrapper {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 34.063rem) {
+  //545px
+  .dimensions-card {
+    width: 23.5rem; //376px
+    .card-dimensions-content {
+      .title-wrapper {
+        margin-top: -0.688rem;
+      }
+      .flex-container {
+        flex-wrap: wrap;
+        row-gap: 0.938rem;
+        .input-wrapper {
+          width: 100%;
+        }
+      }
+    }
+  }
+}

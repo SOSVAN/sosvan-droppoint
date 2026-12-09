@@ -1,0 +1,37 @@
+@import '../../../../../../sass/variables';
+
+.card-content {
+  padding: 0rem 0.5em 0rem 0.5rem;
+  h2 {
+    font-size: 0.938rem;
+    margin-top: 1rem;
+    line-height: normal;
+    font-weight: $font-weight-500;
+    font-family: $font-family-barlow;
+    text-transform: uppercase;
+
+    .fragile-span {
+      img {
+        width: 1.063rem;
+        height: 1.063rem;
+        margin-left: 1rem;
+      }
+    }
+  }
+  .delivery-types-names {
+    margin: 1rem 0rem;
+  }
+  p {
+    margin-top: 1rem;
+    color: $grey-dark;
+    font-family: $font-family-barlow;
+    font-size: 0.938rem;
+    font-weight: $font-weight-400;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+  }
+}
+.load-more-card {
+  display: flex;
+  flex-direction: column;
+}

@@ -1,0 +1,40 @@
+@import '../../../../../../../../sass/variables';
+
+.credit-card-data-wrapper {
+  margin-top: 3.125rem;
+}
+
+.card-details-title{
+  font-size: $font-size-base;
+  font-family: $font-family-barlow;
+  font-weight: $font-weight-500;
+  margin-bottom: 1.875rem;
+}
+.inputs-container {
+  position: relative;
+}
+.input-title-wrapper {
+  display: flex;
+  margin-top: 1.563rem;
+  margin-bottom: 0.625rem;
+  .input-title {
+    font-size: $font-size-15;
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-400;
+    line-height: $line-height-18;
+  }
+  img {
+    margin-left: 0.313rem;
+  }
+}
+
+.left-input-wrapper {
+  width: 44%;
+}
+
+.right-input-wrapper {
+  width: 44%;
+  position: absolute;
+  bottom: 0;
+  right: 0;
+}

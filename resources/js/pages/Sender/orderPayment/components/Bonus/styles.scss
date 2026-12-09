@@ -1,0 +1,61 @@
+@import '../../../../../../sass/variables';
+
+.bonus-card {
+  width: 100%;
+  max-width: 29.688rem; //475px
+  height: auto !important;
+  .bonus-content {
+    padding: 0.938rem;
+    .title-wrapper {
+      display: flex;
+      height: 2.313rem;
+      justify-content: center;
+      .title {
+        font-size: $font-size-base;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+        color: $blue-dark;
+      }
+    }
+    .paragraph-wrapper {
+      margin-top: 0.625rem;
+      margin-bottom: 1.563rem;
+      text-align: center;
+      .paragraph {
+        font-size: $font-size-15;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-400;
+        line-height: $line-height-18;
+      }
+    }
+    .bottom-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      row-gap: 2rem;
+      .total-bonus {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        max-width: 24.875rem;
+        height: 2.375rem;
+        border: 1px solid $light-gray;
+        border-radius: 0.375rem;
+        padding: 0px 0.625rem 0px 0.625rem;
+        .left-paragpraph {
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-400;
+          line-height: $line-height-18;
+        }
+        .right-paragpraph {
+          font-size: $font-size-15;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-500;
+          line-height: $line-height-18;
+        }
+      }
+    }
+  }
+}

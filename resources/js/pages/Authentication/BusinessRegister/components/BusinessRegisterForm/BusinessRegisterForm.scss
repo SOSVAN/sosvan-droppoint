@@ -1,0 +1,317 @@
+@import '../../../../../../sass/variables';
+
+.business-register-container {
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.938rem;
+  margin: 0 auto 3.125rem auto;
+}
+
+.business-register-card {
+  background-color: $white;
+  height: auto;
+  margin: 0;
+  border: 0.063rem solid $white;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 0.625rem rgba(255, 255, 255, 0.51);
+  padding: 1.875rem;
+  @media(max-width: 30rem) {
+    padding: 1.25rem !important;
+  }
+}
+
+.business-register-header {
+  height: auto;
+  display: flex;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  justify-content: center;
+  @media screen and (max-width: 600px) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  h3 {
+    font-weight: $font-weight-600;
+    font-size: $font-size-16;
+    font-family: $font-family-barlow;
+    line-height: 1.2;
+    color: $dark;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+// Steps Navigation
+.steps-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  padding: 0 1rem;
+  
+  @media (max-width: 30rem) {
+    flex-direction: row;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+
+.step-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  flex: 1;
+  max-width: 120px;
+  
+  &:hover {
+    transform: translateY(-2px);
+  }
+  
+  &.active {
+    .step-number {
+      background-color: $red;
+      color: $white;
+    }
+    
+    .step-title {
+      color: $red;
+      font-weight: $font-weight-600;
+    }
+  }
+  
+  &.completed {
+    .step-number {
+      background-color: $red;
+      color: $white;
+      opacity: 0.7;
+    }
+    
+    .step-title {
+      color: $red;
+      opacity: 0.7;
+    }
+  }
+  
+  @media (max-width: 30rem) {
+    max-width: 80px;
+    min-width: 60px;
+  }
+}
+
+.step-number {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background-color: $grey-light;
+  color: $grey-dark;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: $font-weight-600;
+  font-size: $font-size-16;
+  margin-bottom: 0.5rem;
+  transition: all 0.3s ease;
+  
+  @media (max-width: 30rem) {
+    width: 2rem;
+    height: 2rem;
+    font-size: $font-size-14;
+  }
+}
+
+.step-title {
+  font-size: $font-size-14;
+  color: $grey;
+  text-align: center;
+  font-family: $font-family-barlow;
+  transition: color 0.3s ease;
+  
+  @media (max-width: 30rem) {
+    font-size: $font-size-14;
+    line-height: 1.2;
+  }
+}
+
+.business-register-form {
+  // No additional padding needed
+}
+
+.step-content {
+  margin-bottom: 2rem;
+}
+
+.section-title {
+  font-size: $font-size-16;
+  font-weight: $font-weight-600;
+  color: $dark;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid $red;
+  display: inline-block;
+  font-family: $font-family-barlow;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  
+  @media (max-width: 30rem) {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: $font-weight-600;
+    color: $dark;
+    font-size: $font-size-14;
+    font-family: $font-family-barlow;
+    
+    .required {
+      color: $red;
+      font-weight: $font-weight-700;
+      margin-left: 0.25rem;
+    }
+  }
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.agreements {
+  background: $white;
+  padding: 1rem;
+  border-radius: 0.375rem;
+  border: 1px solid $border-color;
+  margin-bottom: 1rem;
+}
+
+// Step Navigation Buttons
+.step-navigation-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  
+  @media (max-width: 30rem) {
+    flex-direction: column;
+  }
+}
+
+.step-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 0.375rem;
+  font-weight: $font-weight-600;
+  font-family: $font-family-barlow;
+  font-size: $font-size-16;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 120px;
+  
+  &:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  
+  @media (max-width: 30rem) {
+    min-width: auto;
+    width: 100%;
+  }
+}
+
+.step-button-primary {
+  background-color: $red;
+  color: $white;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($red, 10%);
+    box-shadow: 0 4px 15px rgba(196, 38, 45, 0.25);
+  }
+}
+
+.step-button-secondary {
+  background-color: $grey-light;
+  color: $dark;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($grey-light, 10%);
+  }
+}
+
+.form-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: $grey;
+  font-size: $font-size-14;
+  font-family: $font-family-barlow;
+  
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: $border-color;
+    margin: 0 0.75rem;
+  }
+}
+
+.form-footer {
+  text-align: center;
+  color: $grey-dark;
+  font-size: $font-size-14;
+  font-family: $font-family-barlow;
+  margin-top: 1rem;
+}
+
+.login-link {
+  color: $red;
+  text-decoration: none;
+  font-weight: $font-weight-600;
+  margin-left: 0.5rem;
+  transition: color 0.3s ease;
+  
+  &:hover {
+    color: darken($red, 15%);
+  }
+}
+
+// Responsive design
+@media (max-width: 30rem) {
+  .business-register-container {
+    padding: 0.5rem;
+  }
+  
+  .step-content {
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-title {
+    font-size: $font-size-14;
+  }
+  
+  .business-register-header h3 {
+    font-size: $font-size-14;
+  }
+}

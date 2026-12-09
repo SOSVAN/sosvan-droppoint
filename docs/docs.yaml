@@ -1,0 +1,2509 @@
+openapi: 3.1.0
+info:
+  title: uBMS API documentation
+servers:
+- url: https://api-test.udrop.lt
+  description: TEST environment
+security:
+- uBMS B2B Company Client: []
+paths:
+  /api/v1/orders:
+    get:
+      tags:
+      - Orders
+      summary: Retrieve a list of orders
+      description: Fetches a paginated list of orders based on provided filters
+      operationId: getOrders
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          default:
+          - "createdAt,DESC"
+          items:
+            type: string
+      - name: statuses
+        in: query
+        description: List of order statuses to filter results.
+        required: false
+        schema:
+          type: array
+          description: List of order statuses to filter results.
+          example:
+          - DELIVERED
+          - PICKED_UP_BY_RECIPIENT
+          items:
+            type: string
+            description: List of order statuses to filter results.
+            enum:
+            - ANNOUNCED
+            - CANCELLED
+            - DELIVERED
+            - DROPPED
+            - PICKED_UP_BY_RECIPIENT
+            - PICKED_UP_BY_DELIVERY_AGENT
+            - REJECTED_BY_RECIPIENT
+            - REJECTED_BY_DELIVERY_AGENT
+            - ON_ROUTE
+            - EXPIRED
+            example: "[\"DELIVERED\",\"PICKED_UP_BY_RECIPIENT\"]"
+        example:
+        - DELIVERED
+        - PICKED_UP_BY_RECIPIENT
+      - name: orderId
+        in: query
+        description: Specific order ID to filter by. Exact match
+        required: false
+        schema:
+          type: integer
+          format: int64
+          description: Specific order ID to filter by. Exact match
+          example: 1000151
+        example: 1000151
+      - name: parcelId
+        in: query
+        description: Filter orders by a specific parcel ID. Exact match
+        required: false
+        schema:
+          type: string
+          description: Filter orders by a specific parcel ID. Exact match
+          example: PKG123456789
+        example: PKG123456789
+      - name: orderOrParcelId
+        in: query
+        description: Filter by either an order ID or parcel ID. Partial match
+        required: false
+        schema:
+          type: string
+          description: Filter by either an order ID or parcel ID. Partial match
+          example: G123
+        example: G123
+      - name: productCodes
+        in: query
+        description: Filter orders by product codes. Exact match
+        required: false
+        schema:
+          type: array
+          description: Filter orders by product codes. Exact match
+          example:
+          - Product1
+          - Product2
+          items:
+            type: string
+            description: Filter orders by product codes. Exact match
+            example: "[\"Product1\",\"Product2\"]"
+        example:
+        - Product1
+        - Product2
+      - name: announcedDateFrom
+        in: query
+        description: Filter events that were announced after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were announced after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: announcedDateTo
+        in: query
+        description: Filter events that were announced before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were announced before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: cancelledDateFrom
+        in: query
+        description: Filter events that were cancelled after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were cancelled after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: cancelledDateTo
+        in: query
+        description: Filter events that were cancelled before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were cancelled before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: onRouteDateFrom
+        in: query
+        description: Filter events that were notified as on route after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were notified as on route after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: onRouteDateTo
+        in: query
+        description: Filter events that were notified as on route before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were notified as on route before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: deliveredDateFrom
+        in: query
+        description: Filter events that were delivered after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were delivered after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: deliveredDateTo
+        in: query
+        description: Filter events that were delivered before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were delivered before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: droppedDateFrom
+        in: query
+        description: Filter events that were dropped after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were dropped after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: droppedDateTo
+        in: query
+        description: Filter events that were dropped before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were dropped before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByRecipientDateFrom
+        in: query
+        description: Filter events that were picked up by recipient after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by recipient after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByRecipientDateTo
+        in: query
+        description: Filter events that were picked up by recipient before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by recipient before this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByDeliveryAgentDateFrom
+        in: query
+        description: Filter events that were picked up by delivery agent after this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by delivery agent after this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByDeliveryAgentDateTo
+        in: query
+        description: Filter events that were picked up by delivery agent before this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by delivery agent before
+            this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByRecipientDateFrom
+        in: query
+        description: Filter events that were rejected by recipient after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by recipient after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByRecipientDateTo
+        in: query
+        description: Filter events that were rejected by recipient before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by recipient before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByDeliveryAgentDateFrom
+        in: query
+        description: Filter events that were rejected by delivery agent after this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by delivery agent after this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByDeliveryAgentDateTo
+        in: query
+        description: Filter events that were rejected by delivery agent before this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by delivery agent before this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: expiredDateFrom
+        in: query
+        description: Filter events that were expired after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were expired after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: expiredDateTo
+        in: query
+        description: Filter events that were expired before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were expired before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      responses:
+        "200":
+          description: Returns a paginated list of orders
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListResponseOrderResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+    post:
+      tags:
+      - Orders
+      summary: Announce an order
+      description: Creates and announces a new order based on the provided details
+      operationId: announceOrder
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderAnnouncementRequest"
+        required: true
+      responses:
+        "200":
+          description: Order successfully announced
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "400":
+          description: "\n                    Bad request. Refer to response message\
+            \ and properties for details.\n                    Possible error types:\
+            \ TODO: Check and document me\n                "
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: Company not found.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/orders/{orderId}:notify-on-route:
+    post:
+      tags:
+      - Orders
+      summary: Notify an order to be on route. The order must be in ANNOUNCED or ON_ROUTE
+        state
+      description: Notifies the system that the order is on route to the parcel machine
+      operationId: notifyOrderOnRoute
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id of the order that is on route
+        required: true
+        schema:
+          type: integer
+          format: int64
+        example: 1000151
+      responses:
+        "200":
+          description: Order successfully notified as on route
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "400":
+          description: "\n                    Bad request. Refer to response message\
+            \ and properties for details.\n                    Possible error types:\n\
+            \                "
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: Order not found.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/orders/{orderId}:cancel:
+    post:
+      tags:
+      - Orders
+      summary: Cancel an order. The order must be in ANNOUNCED state
+      description: Cancels an existing order by its ID if allowed based on the order
+        status.
+      operationId: cancelOrder
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id to cancel
+        required: true
+        schema:
+          type: integer
+          format: int64
+        example: 1000151
+      responses:
+        "200":
+          description: Order successfully canceled
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "400":
+          description: "\n                    Bad request. Refer to response message\
+            \ and properties for details.\n                    Possible error types:\
+            \ TODO: Check and document me\n                "
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: Order not found.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/company-users:
+    get:
+      tags:
+      - Company Users
+      summary: Get list of company users
+      description: Returns a paginated list of company users
+      operationId: getUsers
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          default:
+          - "createdAt,DESC"
+          items:
+            type: string
+      - name: userCodeOrEmail
+        in: query
+        description: Filter by either an company user code or email. Partial match
+        required: false
+        schema:
+          type: string
+          description: Filter by either an company user code or email. Partial match
+          example: user@email.com
+        example: user@email.com
+      - name: firstNameOrLastName
+        in: query
+        description: Filter by either an company user first name or last name. Partial
+          match
+        required: false
+        schema:
+          type: string
+          description: Filter by either an company user first name or last name. Partial
+            match
+          example: Jon
+        example: Jon
+      - name: roles
+        in: query
+        description: List of company user roles to filter by. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of company user roles to filter by. Exact match
+          example: "CMP_deliveryAgent,CMP_deliveryMaster"
+          items:
+            type: string
+            description: List of company user roles to filter by. Exact match
+            example: "CMP_deliveryAgent,CMP_deliveryMaster"
+        example: "CMP_deliveryAgent,CMP_deliveryMaster"
+      - name: statuses
+        in: query
+        description: List of company user statuses to filter by. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of company user statuses to filter by. Exact match
+          example: "OK,INACTIVE"
+          items:
+            type: string
+            description: List of company user statuses to filter by. Exact match
+            enum:
+            - OK
+            - INACTIVE
+            example: "OK,INACTIVE"
+        example: "OK,INACTIVE"
+      responses:
+        "200":
+          description: List of company users
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListResponseCompanyUserResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+    post:
+      tags:
+      - Company Users
+      summary: Create a new company user
+      description: Creates a new company user with the provided details
+      operationId: createUser
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyUserCreateRequest"
+        required: true
+      responses:
+        "200":
+          description: User successfully created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyUserResponse"
+        "400":
+          description: "\n                    Bad request. Refer to response message\
+            \ and properties for details.\n                    Possible error types:\
+            \ [COMPANY_USER_ROLES_INVALID, BAD_REQUEST]\n                "
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "409":
+          description: "\n                    User already exists.\n             \
+            \       Possible error types: [COMPANY_USER_ALREADY_EXISTS]\n        \
+            \        "
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/company-users:toggle-status:
+    post:
+      tags:
+      - Company Users
+      summary: Toggle company user enable/disable status
+      description: Updates the status of company users to either ENABLE or DISABLE.
+      operationId: toggleCompanyUsersStatus
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyUserToggleRequest"
+        required: true
+      responses:
+        "200":
+          description: Users that have been updated and users that failed to be updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyUserToggleResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+  /api/v1/company-users:toggle-status-all:
+    post:
+      tags:
+      - Company Users
+      summary: Toggle company user enable/disable status
+      description: Updates the status of all company users to either ENABLE or DISABLE.
+      operationId: toggleAllCompanyUsersStatus
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AllCompanyUsersToggleRequest"
+        required: true
+      responses:
+        "200":
+          description: Users that have been updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyUserToggleResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+  /api/v1/company-users/{userCode}:reset-pin:
+    post:
+      tags:
+      - Company Users
+      summary: Reset PIN code
+      description: Resets the PIN code of a company user.
+      operationId: resetPinCode
+      parameters:
+      - name: userCode
+        in: path
+        description: Code identifying the user
+        required: true
+        schema:
+          type: string
+      responses:
+        "204":
+          description: User pin code successfully reset
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: "\n                    Company user is not found.\n       \
+            \             Possible error types: [COMPANY_USER_NOT_FOUND]\n       \
+            \         "
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/company-users/{userCode}:change-pin:
+    post:
+      tags:
+      - Company Users
+      summary: Change PIN code
+      description: Changes the PIN code of a company user.
+      operationId: changePinCode
+      parameters:
+      - name: userCode
+        in: path
+        description: Code identifying the user
+        required: true
+        schema:
+          type: string
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CompanyUserChangePinRequest"
+        required: true
+      responses:
+        "204":
+          description: User pin code successfully changed
+        "400":
+          description: Invalid request parameters.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: "\n                    Company user is not found.\n       \
+            \             Possible error types: [COMPANY_USER_NOT_FOUND]\n       \
+            \         "
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/products:
+    get:
+      tags:
+      - Products
+      summary: Get available product codes
+      description: Retrieves the list of product codes available
+      operationId: getProductCodes
+      responses:
+        "200":
+          description: Successfully retrieved the product codes
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProductCodeListResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: Company not found
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/parcel-tracking-events:
+    get:
+      tags:
+      - Order Events
+      summary: Retrieve parcel tracking events
+      description: Fetches a paginated list of parcel tracking events based on provided
+        filters
+      operationId: getParcelTrackingEvents
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - name: parcelId
+        in: query
+        description: Unique identifier of the parcel
+        required: false
+        schema:
+          type: string
+          description: Unique identifier of the parcel
+          example: PKG987654321
+        example: PKG987654321
+      - name: orderId
+        in: query
+        description: Unique identifier of the order
+        required: false
+        schema:
+          type: integer
+          format: int64
+          description: Unique identifier of the order
+          example: 1000151
+        example: 1000151
+      - name: dateFrom
+        in: query
+        description: Filter events that occurred after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that occurred after this date
+          example: 2024-03-01T00:00:00Z
+        example: 2024-03-01T00:00:00Z
+      - name: dateTo
+        in: query
+        description: Filter events that occurred before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that occurred before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      responses:
+        "200":
+          description: Successfully retrieved parcel tracking events.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ListResponseOrderParcelTrackingEventResponse"
+        "400":
+          description: Invalid request parameters.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+  /api/v1/parcel-machines:
+    get:
+      tags:
+      - Parcel Machines
+      summary: Get parcel machines details
+      description: Returns parcel machines details
+      operationId: getParcelMachines
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - name: filters
+        in: query
+        required: true
+        schema:
+          $ref: "#/components/schemas/ParcelMachineFilters"
+      responses:
+        "200":
+          description: Page of parcel machines details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListResponseParcelMachineResponse"
+        "400":
+          description: Bad request. Refer to response message and properties for details.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+  /api/v1/parcel-machines/capacity:
+    get:
+      tags:
+      - Parcel Machines
+      summary: Get parcel machines capacities
+      description: Returns parcel machines capacities
+      operationId: getParcelMachineCapacities
+      parameters:
+      - name: page
+        in: query
+        description: Zero-based page index (0..N)
+        required: false
+        schema:
+          type: integer
+          default: 0
+          minimum: 0
+      - name: size
+        in: query
+        description: The size of the page to be returned
+        required: false
+        schema:
+          type: integer
+          default: 10
+          minimum: 1
+      - name: sort
+        in: query
+        description: "Sorting criteria in the format: property,(asc|desc). Default\
+          \ sort order is ascending. Multiple sort criteria are supported."
+        required: false
+        schema:
+          type: array
+          items:
+            type: string
+      - name: cities
+        in: query
+        description: List of cities for a parcel machine's address. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of cities for a parcel machine's address. Exact match
+          example: "Vilnius,Riga"
+          items:
+            type: string
+            description: List of cities for a parcel machine's address. Exact match
+            example: "Vilnius,Riga"
+        example: "Vilnius,Riga"
+      - name: countryCodes
+        in: query
+        description: List of country codes for a parcel machine's address. 2 characters
+          ISO code. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of country codes for a parcel machine's address. 2 characters
+            ISO code. Exact match
+          example: "LT,LV"
+          items:
+            type: string
+            description: List of country codes for a parcel machine's address. 2 characters
+              ISO code. Exact match
+            example: "LT,LV"
+        example: "LT,LV"
+      - name: parcelMachineId
+        in: query
+        description: ID of Parcel machine. Partial match
+        required: false
+        schema:
+          type: string
+          description: ID of Parcel machine. Partial match
+          example: LT1234
+        example: LT1234
+      - name: statuses
+        in: query
+        description: List of parcel machine statuses. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of parcel machine statuses. Exact match
+          example: "ACTIVE,INACTIVE"
+          items:
+            type: string
+            description: List of parcel machine statuses. Exact match
+            enum:
+            - PLANNED
+            - ACTIVE
+            - INACTIVE
+            - SUSPENDED
+            example: "ACTIVE,INACTIVE"
+        example: "ACTIVE,INACTIVE"
+      responses:
+        "200":
+          description: Page of parcel machines capacities
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ListResponseParcelMachineCapacity"
+        "403":
+          description: Access is forbidden to the requested resource
+  /api/v1/parcel-machines/capacity:export:
+    get:
+      tags:
+      - Parcel Machines
+      summary: Get parcel machines capacities in csv format
+      description: "\n                Returns parcel machines capacities in csv format.\n\
+        \                Label names example:\n                ID\n              \
+        \  Country\n                City\n                Address\n              \
+        \  Parcel Machine Name\n                Total Boxes\n                Total\
+        \ Available Boxes\n                Total XS Boxes\n                Total S\
+        \ Boxes\n                Total M Boxes\n                Total L Boxes\n  \
+        \              Total XL Boxes\n                Total Available XS Boxes\n\
+        \                Total Available S Boxes\n                Total Available\
+        \ M Boxes\n                Total Available L Boxes\n                Total\
+        \ Available XL Boxes\n            "
+      operationId: exportParcelMachineCapacities
+      parameters:
+      - name: cities
+        in: query
+        description: List of cities for a parcel machine's address. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of cities for a parcel machine's address. Exact match
+          example: "Vilnius,Riga"
+          items:
+            type: string
+            description: List of cities for a parcel machine's address. Exact match
+            example: "Vilnius,Riga"
+        example: "Vilnius,Riga"
+      - name: countryCodes
+        in: query
+        description: List of country codes for a parcel machine's address. 2 characters
+          ISO code. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of country codes for a parcel machine's address. 2 characters
+            ISO code. Exact match
+          example: "LT,LV"
+          items:
+            type: string
+            description: List of country codes for a parcel machine's address. 2 characters
+              ISO code. Exact match
+            example: "LT,LV"
+        example: "LT,LV"
+      - name: parcelMachineId
+        in: query
+        description: ID of Parcel machine. Partial match
+        required: false
+        schema:
+          type: string
+          description: ID of Parcel machine. Partial match
+          example: LT1234
+        example: LT1234
+      - name: statuses
+        in: query
+        description: List of parcel machine statuses. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of parcel machine statuses. Exact match
+          example: "ACTIVE,INACTIVE"
+          items:
+            type: string
+            description: List of parcel machine statuses. Exact match
+            enum:
+            - PLANNED
+            - ACTIVE
+            - INACTIVE
+            - SUSPENDED
+            example: "ACTIVE,INACTIVE"
+        example: "ACTIVE,INACTIVE"
+      responses:
+        "200":
+          description: Parcel machines capacities in csv format
+          content:
+            application/csv:
+              schema:
+                type: string
+                format: binary
+        "400":
+          description: Bad request. Refer to response message and properties for details
+          content:
+            application/csv:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+        "403":
+          description: Forbidden
+  /api/v1/orders:export:
+    get:
+      tags:
+      - Orders
+      summary: Get orders in csv format
+      description: "\n                Returns orders in csv format.\n            \
+        \    Label names example:\n                \"Parcel ID\n                Logistitian\n\
+        \                Country\n                Product\n                Parcel\
+        \ Machine ID\n                Box number\n                Box size\n     \
+        \           Comfort zone\n                Delivery Time\n                Retrieval\
+        \ Time\n                Days in Box\n                Receiver name\n     \
+        \           Phone number of receiver\n                Email of receiver\n\
+        \                Sender name\n                Phone number of sender\n   \
+        \             Email of sender\n                Delivery agent ID\n       \
+        \         COD\n                Lifecycle status\n            "
+      operationId: exportOrders
+      parameters:
+      - name: statuses
+        in: query
+        description: List of order statuses to filter results.
+        required: false
+        schema:
+          type: array
+          description: List of order statuses to filter results.
+          example:
+          - DELIVERED
+          - PICKED_UP_BY_RECIPIENT
+          items:
+            type: string
+            description: List of order statuses to filter results.
+            enum:
+            - ANNOUNCED
+            - CANCELLED
+            - DELIVERED
+            - DROPPED
+            - PICKED_UP_BY_RECIPIENT
+            - PICKED_UP_BY_DELIVERY_AGENT
+            - REJECTED_BY_RECIPIENT
+            - REJECTED_BY_DELIVERY_AGENT
+            - ON_ROUTE
+            - EXPIRED
+            example: "[\"DELIVERED\",\"PICKED_UP_BY_RECIPIENT\"]"
+        example:
+        - DELIVERED
+        - PICKED_UP_BY_RECIPIENT
+      - name: orderId
+        in: query
+        description: Specific order ID to filter by. Exact match
+        required: false
+        schema:
+          type: integer
+          format: int64
+          description: Specific order ID to filter by. Exact match
+          example: 1000151
+        example: 1000151
+      - name: parcelId
+        in: query
+        description: Filter orders by a specific parcel ID. Exact match
+        required: false
+        schema:
+          type: string
+          description: Filter orders by a specific parcel ID. Exact match
+          example: PKG123456789
+        example: PKG123456789
+      - name: orderOrParcelId
+        in: query
+        description: Filter by either an order ID or parcel ID. Partial match
+        required: false
+        schema:
+          type: string
+          description: Filter by either an order ID or parcel ID. Partial match
+          example: G123
+        example: G123
+      - name: productCodes
+        in: query
+        description: Filter orders by product codes. Exact match
+        required: false
+        schema:
+          type: array
+          description: Filter orders by product codes. Exact match
+          example:
+          - Product1
+          - Product2
+          items:
+            type: string
+            description: Filter orders by product codes. Exact match
+            example: "[\"Product1\",\"Product2\"]"
+        example:
+        - Product1
+        - Product2
+      - name: announcedDateFrom
+        in: query
+        description: Filter events that were announced after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were announced after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: announcedDateTo
+        in: query
+        description: Filter events that were announced before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were announced before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: cancelledDateFrom
+        in: query
+        description: Filter events that were cancelled after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were cancelled after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: cancelledDateTo
+        in: query
+        description: Filter events that were cancelled before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were cancelled before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: onRouteDateFrom
+        in: query
+        description: Filter events that were notified as on route after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were notified as on route after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: onRouteDateTo
+        in: query
+        description: Filter events that were notified as on route before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were notified as on route before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: deliveredDateFrom
+        in: query
+        description: Filter events that were delivered after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were delivered after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: deliveredDateTo
+        in: query
+        description: Filter events that were delivered before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were delivered before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: droppedDateFrom
+        in: query
+        description: Filter events that were dropped after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were dropped after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: droppedDateTo
+        in: query
+        description: Filter events that were dropped before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were dropped before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByRecipientDateFrom
+        in: query
+        description: Filter events that were picked up by recipient after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by recipient after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByRecipientDateTo
+        in: query
+        description: Filter events that were picked up by recipient before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by recipient before this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByDeliveryAgentDateFrom
+        in: query
+        description: Filter events that were picked up by delivery agent after this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by delivery agent after this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: pickedUpByDeliveryAgentDateTo
+        in: query
+        description: Filter events that were picked up by delivery agent before this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were picked up by delivery agent before
+            this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByRecipientDateFrom
+        in: query
+        description: Filter events that were rejected by recipient after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by recipient after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByRecipientDateTo
+        in: query
+        description: Filter events that were rejected by recipient before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by recipient before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByDeliveryAgentDateFrom
+        in: query
+        description: Filter events that were rejected by delivery agent after this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by delivery agent after this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: rejectedByDeliveryAgentDateTo
+        in: query
+        description: Filter events that were rejected by delivery agent before this
+          date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were rejected by delivery agent before this
+            date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: expiredDateFrom
+        in: query
+        description: Filter events that were expired after this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were expired after this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      - name: expiredDateTo
+        in: query
+        description: Filter events that were expired before this date
+        required: false
+        schema:
+          type: string
+          format: date-time
+          description: Filter events that were expired before this date
+          example: 2024-03-10T23:59:59Z
+        example: 2024-03-10T23:59:59Z
+      responses:
+        "200":
+          description: Orders in csv format
+          content:
+            application/csv:
+              schema:
+                type: string
+                format: binary
+        "403":
+          description: Forbidden
+  /api/v1/orders/{orderId}:
+    get:
+      tags:
+      - Orders
+      summary: Retrieve details of a specific order
+      description: Fetches details of an order by its ID
+      operationId: getOrder
+      parameters:
+      - name: orderId
+        in: path
+        description: Order id to get details for
+        required: true
+        schema:
+          type: integer
+          format: int64
+        example: 1000151
+      responses:
+        "200":
+          description: Order details retrieved successfully.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: Order not found.
+          content:
+            '*/*':
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/company-users:export:
+    get:
+      tags:
+      - Company Users
+      summary: Get company users in csv format
+      description: "\n                User code\n                Email\n         \
+        \       First name\n                Last name\n                Roles\n   \
+        \             Tenant ID\n                Status\n            "
+      operationId: exportUsers
+      parameters:
+      - name: userCodeOrEmail
+        in: query
+        description: Filter by either an company user code or email. Partial match
+        required: false
+        schema:
+          type: string
+          description: Filter by either an company user code or email. Partial match
+          example: user@email.com
+        example: user@email.com
+      - name: firstNameOrLastName
+        in: query
+        description: Filter by either an company user first name or last name. Partial
+          match
+        required: false
+        schema:
+          type: string
+          description: Filter by either an company user first name or last name. Partial
+            match
+          example: Jon
+        example: Jon
+      - name: roles
+        in: query
+        description: List of company user roles to filter by. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of company user roles to filter by. Exact match
+          example: "CMP_deliveryAgent,CMP_deliveryMaster"
+          items:
+            type: string
+            description: List of company user roles to filter by. Exact match
+            example: "CMP_deliveryAgent,CMP_deliveryMaster"
+        example: "CMP_deliveryAgent,CMP_deliveryMaster"
+      - name: statuses
+        in: query
+        description: List of company user statuses to filter by. Exact match
+        required: false
+        schema:
+          type: array
+          description: List of company user statuses to filter by. Exact match
+          example: "OK,INACTIVE"
+          items:
+            type: string
+            description: List of company user statuses to filter by. Exact match
+            enum:
+            - OK
+            - INACTIVE
+            example: "OK,INACTIVE"
+        example: "OK,INACTIVE"
+      responses:
+        "200":
+          description: Company users in csv format
+          content:
+            application/csv:
+              schema:
+                type: string
+                format: binary
+            application/json:
+              schema:
+                type: string
+                format: binary
+        "403":
+          description: Forbidden
+  /api/v1/company-users/{userCode}:
+    get:
+      tags:
+      - Company Users
+      summary: Get company user details
+      description: Returns company user details
+      operationId: getUser
+      parameters:
+      - name: userCode
+        in: path
+        description: Code identifying the user
+        required: true
+        schema:
+          type: string
+      responses:
+        "200":
+          description: Details of a user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyUserResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+        "404":
+          description: "\n                    Company user is not found.\n       \
+            \             Possible error types: [COMPANY_USER_NOT_FOUND]\n       \
+            \         "
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ProblemDetailResponse"
+  /api/v1/company-users/roles:
+    get:
+      tags:
+      - Company Users
+      summary: Get available company user roles
+      description: Returns a list of roles that can be assigned to company users
+      operationId: getAvailableRoles
+      responses:
+        "200":
+          description: List of available company user roles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CompanyUserRoleListResponse"
+        "403":
+          description: Access is forbidden to the requested resource
+components:
+  schemas:
+    OrderAnnouncementRequest:
+      type: object
+      description: Request to announce a new order at a parcel machine
+      properties:
+        parcelIdentification:
+          type: string
+          description: Unique identification code of the parcel
+          example: PKG987654321
+        parcelMachineId:
+          type: string
+          description: Identifier of the parcel machine where the order will be placed
+          example: LT9999
+        boxSize:
+          type: string
+          description: "\n        Size of the box for the parcel.\n        By not\
+            \ providing this information, courier partner will be prompted to choose\
+            \ at the parcel machine\n        All available sizes: [XSmall, Small,\
+            \ Medium, Large, XLarge]\n    "
+          enum:
+          - XSmall
+          - Small
+          - Medium
+          - Large
+          - XLarge
+          example: Small
+        comfortZone:
+          type: string
+          description: Comfort zone specification of a box for the order
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+        productCode:
+          type: string
+          description: "\n        Product code associated with the order.\n      \
+            \  Possible product codes can be retrieved from GET /api/v1/products API\n\
+            \    "
+          example: UDROP_DROP_PARCEL
+        codAmount:
+          type: number
+          description: Cash on delivery amount (zero if pre-paid)
+          example: 19.99
+        recipient:
+          $ref: "#/components/schemas/OrderRecipientRequest"
+          description: Recipient details for the order
+        sender:
+          $ref: "#/components/schemas/OrderSenderRequest"
+          description: Sender details for the order
+        validFrom:
+          type: string
+          format: date-time
+          description: Zoned date and time from when the order is valid
+          example: 2024-03-26T10:15:30Z
+        validUntil:
+          type: string
+          format: date-time
+          description: Zoned date and time until when the order is valid (must be
+            after validFrom)
+          example: 2024-04-01T23:59:59Z
+      required:
+      - codAmount
+      - parcelIdentification
+      - parcelMachineId
+      - productCode
+      - recipient
+      - validFrom
+      - validUntil
+    OrderRecipientRequest:
+      type: object
+      description: Request model for specifying order recipient details.
+      properties:
+        name:
+          type: string
+          description: Recipient's full name
+          example: John Doe
+        email:
+          type: string
+          description: Recipient's email address
+          example: john.doe@example.com
+        phoneNumber:
+          type: string
+          description: Recipient's phone number
+          example: "+37060012345"
+      required:
+      - email
+      - phoneNumber
+    OrderSenderRequest:
+      type: object
+      description: Request model for specifying order sender details.
+      properties:
+        name:
+          type: string
+          description: Sender's full name
+          example: Jane Smith
+        email:
+          type: string
+          description: Sender's email address (optional)
+          example: jane.smith@example.com
+        phoneNumber:
+          type: string
+          description: Sender's phone number (optional)
+          example: "+37060054321"
+      required:
+      - name
+    ProblemDetailResponse:
+      type: object
+      description: Non 2XX response error details
+      example:
+        title: Validation Error
+        status: 400
+        detail: "Method arguments are not valid: sender.phoneNumber: must be either\
+          \ null or a valid phone number,validUntil: must be a future date, validFrom\
+          \ must be before validUntil,recipient.phoneNumber: must be a valid phone\
+          \ number, recipient.email: must be a well-formed email address,sender.email:\
+          \ must be either null or a valid email"
+        instance: /api/v1/orders
+        properties:
+          errorType: VALIDATION_ERROR
+      properties:
+        title:
+          type: string
+          description: Title of error details
+          example: Validation error
+        status:
+          type: integer
+          format: int32
+          description: Status of response
+          example: 400
+        detail:
+          type: string
+          description: Message of error details
+          example: "Method arguments are not valid: ..."
+        instance:
+          type: string
+          description: API path of request
+          example: /api/v1/orders
+        properties:
+          $ref: "#/components/schemas/ProblemDetailResponseProperties"
+          description: Properties of error details
+      required:
+      - detail
+      - instance
+      - properties
+      - status
+      - title
+    ProblemDetailResponseProperties:
+      type: object
+      description: Properties of error details
+      example:
+        errorType: VALIDATION_ERROR
+      properties:
+        errorType:
+          type: string
+          description: "\n                Enumerated error type for the expected error.\n\
+            \                Error types differ per API response code, refer to API\
+            \ operation documentation.\n            "
+          enum:
+          - ORDER_ALREADY_EXISTS
+          - ORDER_NOT_FOUND
+          - ORDER_ILLEGAL_STATE
+          - PARCEL_MACHINE_NOT_FOUND
+          - PARCEL_MACHINE_ILLEGAL_STATE
+          - COMPANY_NOT_FOUND
+          - COMPANY_ALREADY_EXISTS
+          - COMPANY_ILLEGAL_STATE
+          - COMPANY_LOGISTICIAN_ID_ALREADY_EXISTS
+          - COMPANY_USER_NOT_FOUND
+          - COMPANY_USER_ALREADY_EXISTS
+          - COMPANY_USER_ROLES_INVALID
+          - COMPANY_ID_REQUIRED
+          - VALIDATION_ERROR
+          - USER_ALREADY_EXISTS
+          - USER_NOT_FOUND
+          - USER_ILLEGAL_STATE
+          - CLIENT_ALREADY_EXISTS
+          - CLIENT_NOT_FOUND
+          - CLIENT_ILLEGAL_STATE
+          - NOT_FOUND
+          - BAD_REQUEST
+          - CONFLICT
+          - COMPANY_IS_MANDATORY
+          - PARCEL_MACHINE_GROUP_NOT_FOUND
+          - PARCEL_MACHINE_GROUP_NAME_ALREADY_EXISTS
+          - PARCEL_MACHINE_UPDATE_ERROR
+          - ILLEGAL_PRODUCT_CODE
+          - EXPORT_FAILED
+          - INVALID_PROPERTY_REFERENCE
+          - ALLOCATION_ALREADY_EXISTS
+          - ALLOCATION_EXCEEDS_CAPACITY
+          - ALLOCATION_NOT_FOUND
+          - PARCEL_MACHINE_NOT_ASSIGNED_TO_TENANT
+          - ORDER_ANNOUNCEMENT_LIMIT_REACHED
+          - OTHER
+      required:
+      - errorType
+    OrderParcelMachineResponse:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        address:
+          type: string
+        countryCode:
+          type: string
+        city:
+          type: string
+      required:
+      - countryCode
+      - id
+    OrderRecipientResponse:
+      type: object
+      description: Represents the recipient of the order.
+      properties:
+        name:
+          type: string
+          description: Name of the recipient
+          example: John Doe
+        email:
+          type: string
+          description: Email address of the recipient
+          example: john.doe@example.com
+        phoneNumber:
+          type: string
+          description: Phone number of the recipient
+          example: "+37060012345"
+    OrderResponse:
+      type: object
+      description: "Represents an order with details about the sender, recipient,\
+        \ and status"
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          description: Unique identifier of the order
+          example: 1000151
+        parcelMachine:
+          $ref: "#/components/schemas/OrderParcelMachineResponse"
+          description: Information about the parcel machine where the order is placed
+        parcelId:
+          type: string
+          description: Parcel identification code
+          example: PKG123456789
+        boxSize:
+          type: string
+          description: Size of the box for the parcel
+          example: MEDIUM
+        comfortZone:
+          type: string
+          description: Comfort zone specification for the order
+          enum:
+          - A
+          - B
+          - C
+          - D
+          - E
+        productCode:
+          type: string
+          description: Product code associated with the order
+          example: UDROP_DROP_PARCEL
+        codAmount:
+          type: number
+          description: Cash on delivery amount
+          example: 15.99
+        status:
+          type: string
+          description: Current status of the order
+          enum:
+          - ANNOUNCED
+          - CANCELLED
+          - DELIVERED
+          - DROPPED
+          - PICKED_UP_BY_RECIPIENT
+          - PICKED_UP_BY_DELIVERY_AGENT
+          - REJECTED_BY_RECIPIENT
+          - REJECTED_BY_DELIVERY_AGENT
+          - ON_ROUTE
+          - EXPIRED
+        recipient:
+          $ref: "#/components/schemas/OrderRecipientResponse"
+          description: Recipient details
+        sender:
+          $ref: "#/components/schemas/OrderSenderResponse"
+          description: Sender details
+        validFrom:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order becomes valid
+          example: 2024-03-26T10:15:30Z
+        validUntil:
+          type: string
+          format: date-time
+          description: Zoned date and time until when the order is valid
+          example: 2024-04-01T23:59:59Z
+        deliveryAgentId:
+          type: string
+          description: Identifier of the delivery agent handling the order
+          example: AGENT_123
+        announcedDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order was announced
+          example: 2024-03-28T14:30:00Z
+        onRouteDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order was notified as on route
+          example: 2024-03-28T14:30:00Z
+        cancelledDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order was cancelled
+          example: 2024-03-28T14:30:00Z
+        deliveredDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order was delivered
+          example: 2024-03-28T14:30:00Z
+        droppedDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order was droppped
+          example: 2024-03-28T14:30:00Z
+        expiredDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the order has expired
+          example: 2024-03-28T14:30:00Z
+        pickedUpByRecipientDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the recipient picked up the order
+          example: 2024-03-29T16:00:00Z
+        pickedUpByDeliveryAgentDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the delivery agent picked up the order
+          example: 2024-03-29T16:00:00Z
+        rejectedByRecipientDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the recipient rejected up the order
+          example: 2024-03-29T16:00:00Z
+        rejectedByDeliveryAgentDate:
+          type: string
+          format: date-time
+          description: Zoned date and time when the delivery agent rejected up the
+            order
+          example: 2024-03-29T16:00:00Z
+      required:
+      - codAmount
+      - orderId
+      - parcelId
+      - productCode
+      - status
+    OrderSenderResponse:
+      type: object
+      description: Represents the sender of the order.
+      properties:
+        name:
+          type: string
+          description: Name of the sender
+          example: Jane Doe
+        email:
+          type: string
+          description: Email address of the sender
+          example: jane.doe@example.com
+        phoneNumber:
+          type: string
+          description: Phone number of the sender
+          example: "+37060054321"
+    CompanyUserCreateRequest:
+      type: object
+      description: "\n        Request payload for creating a new company user.\n \
+        \       Such user has physical access to a parcel machine with given permissions\
+        \ as roles\n    "
+      properties:
+        userCode:
+          type: string
+          description: Unique code identifying the user. 6 digits
+          example: 123456
+        email:
+          type: string
+          description: Email address of the user
+          example: user@example.com
+        firstName:
+          type: string
+          description: First name of the user
+          example: John
+        lastName:
+          type: string
+          description: Last name of the user
+          example: Doe
+        roles:
+          type: array
+          description: List of roles assigned to the user
+          example:
+          - UDROP_agentDelivery
+          - UDROP_agentTechnician
+          items:
+            type: string
+        initialPin:
+          type: string
+          description: "Initial PIN code for the user, must be a 4-digit number"
+          example: 1234
+          pattern: "^[0-9]{4}$"
+      required:
+      - email
+      - firstName
+      - initialPin
+      - lastName
+      - roles
+      - userCode
+    CompanyUserResponse:
+      type: object
+      description: Response representing a company user that has physical access to
+        a terminal
+      properties:
+        userCode:
+          type: string
+          description: Unique code identifying the user
+          example: 123456
+        email:
+          type: string
+          description: Email address of the user
+          example: user@example.com
+        firstName:
+          type: string
+          description: First name of the user
+          example: John
+        lastName:
+          type: string
+          description: Last name of the user
+          example: Doe
+        roles:
+          type: array
+          description: List of roles assigned to the user
+          example:
+          - UDROP_agentDelivery
+          - UDROP_agentTechnician
+          items:
+            type: string
+        status:
+          type: string
+          description: Current status of the user
+          enum:
+          - OK
+          - INACTIVE
+          example: OK
+      required:
+      - email
+      - firstName
+      - lastName
+      - roles
+      - status
+      - userCode
+    CompanyUserToggleRequest:
+      type: object
+      properties:
+        userCodes:
+          type: array
+          items:
+            type: string
+        action:
+          type: string
+          description: The state to which the company users are to be set. Either
+            ENABLE or DISABLE
+          enum:
+          - ENABLE
+          - DISABLE
+          example: ENABLE
+      required:
+      - action
+      - userCodes
+    CompanyUserToggleResponse:
+      type: object
+      properties:
+        updatedUserCodes:
+          type: array
+          description: Codes of users that were updated
+          example:
+          - "123456"
+          - "567890"
+          items:
+            type: string
+      required:
+      - updatedUserCodes
+    AllCompanyUsersToggleRequest:
+      type: object
+      properties:
+        action:
+          type: string
+          description: The state to which the company users are to be set. Either
+            ENABLE or DISABLE
+          enum:
+          - ENABLE
+          - DISABLE
+          example: ENABLE
+      required:
+      - action
+    CompanyUserChangePinRequest:
+      type: object
+      properties:
+        oldPin:
+          type: string
+          description: "Old PIN code of the company user, must be a 4-digit number"
+          example: 1234
+          pattern: "^[0-9]{4}$"
+        newPin:
+          type: string
+          description: "New PIN code of the company user, must be a 4-digit number.\
+            \ The same digit cannot be repeated 4 times."
+          example: 1234
+          pattern: "^(?!([0-9])\\1{3})[0-9]{4}$"
+      required:
+      - newPin
+      - oldPin
+    ProductCodeListResponse:
+      type: object
+      description: Response containing a list of product codes
+      properties:
+        productCodes:
+          type: array
+          description: List of product codes available
+          example: UDROP_DROP_PARCEL
+          items:
+            type: string
+      required:
+      - productCodes
+    ListResponseOrderParcelTrackingEventResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: "\n        Items of pageable response.\n        Refer to the\
+            \ object definition for a specific response model\n    "
+          items:
+            $ref: "#/components/schemas/OrderParcelTrackingEventResponse"
+        page:
+          type: integer
+          format: int32
+          description: Page number of a pageable response
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Total items of a pageable response
+          example: 5
+        totalPages:
+          type: integer
+          format: int32
+          description: Total pages of items that exist with the requested options
+          example: 2
+        totalElements:
+          type: integer
+          format: int64
+          description: Total elements of items that exist with the requested options
+          example: 10
+      required:
+      - items
+      - page
+      - size
+      - totalElements
+      - totalPages
+    OrderParcelTrackingEventResponse:
+      type: object
+      description: Represents a tracking event for a parcel in an order
+      properties:
+        orderId:
+          type: integer
+          format: int64
+          description: The unique identifier of the order
+          example: 1000151
+        parcelId:
+          type: string
+          description: The unique identifier of the parcel
+          example: PKG123456789
+        parcelMachineId:
+          type: string
+          description: The identifier of the parcel machine where the event occurred
+          example: LT9999
+        step:
+          type: string
+          description: The current step of the tracking event
+          example: PARCEL_DELIVERED
+        lifecycleState:
+          type: string
+          description: The current lifecycle state of the parcel
+          enum:
+          - ANNOUNCED
+          - ON_ROUTE
+          - CANCELLED
+          - EXPIRED
+          - DELIVERED
+          - DROPPED
+          - REJECTED_BY_RECIPIENT
+          - REJECTED_BY_DELIVERY_AGENT
+          - STOPPED
+          - REDIRECTED
+          - PICKED_UP_BY_RECIPIENT
+          - PICKED_UP_BY_DELIVERY_AGENT
+          - UNKNOWN
+          example: DELIVERED
+        previousLifecycleState:
+          type: string
+          description: "The previous lifecycle state of the parcel, if applicable."
+          enum:
+          - ANNOUNCED
+          - ON_ROUTE
+          - CANCELLED
+          - EXPIRED
+          - DELIVERED
+          - DROPPED
+          - REJECTED_BY_RECIPIENT
+          - REJECTED_BY_DELIVERY_AGENT
+          - STOPPED
+          - REDIRECTED
+          - PICKED_UP_BY_RECIPIENT
+          - PICKED_UP_BY_DELIVERY_AGENT
+          - UNKNOWN
+          example: PICKED_UP_BY_DELIVERY_AGENT
+        eventTime:
+          type: string
+          format: date-time
+          description: The zoned date and time when the tracking event occurred.
+          example: 2025-03-25T15:30:00Z
+      required:
+      - eventTime
+      - lifecycleState
+      - orderId
+      - parcelId
+      - parcelMachineId
+      - step
+    ParcelMachineFilters:
+      type: object
+      properties:
+        cities:
+          type: array
+          description: List of cities for a parcel machine's address. Exact match
+          example: "Vilnius,Riga"
+          items:
+            type: string
+        countryCodes:
+          type: array
+          description: List of country codes for a parcel machine's address. 2 characters
+            ISO code. Exact match
+          example: "LT,LV"
+          items:
+            type: string
+        parcelMachineId:
+          type: string
+          description: ID of Parcel machine. Partial match
+          example: LT1234
+        statuses:
+          type: array
+          description: List of parcel machine statuses. Exact match
+          example: "ACTIVE,INACTIVE"
+          items:
+            type: string
+            enum:
+            - PLANNED
+            - ACTIVE
+            - INACTIVE
+            - SUSPENDED
+      required:
+      - cities
+      - countryCodes
+      - statuses
+    ListResponseParcelMachineResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: "\n        Items of pageable response.\n        Refer to the\
+            \ object definition for a specific response model\n    "
+          items:
+            $ref: "#/components/schemas/ParcelMachineResponse"
+        page:
+          type: integer
+          format: int32
+          description: Page number of a pageable response
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Total items of a pageable response
+          example: 5
+        totalPages:
+          type: integer
+          format: int32
+          description: Total pages of items that exist with the requested options
+          example: 2
+        totalElements:
+          type: integer
+          format: int64
+          description: Total elements of items that exist with the requested options
+          example: 10
+      required:
+      - items
+      - page
+      - size
+      - totalElements
+      - totalPages
+    ParcelMachineAddressResponse:
+      type: object
+      description: Data of a parcel machine address
+      properties:
+        city:
+          type: string
+          description: City of a parcel machine's address
+          example: Vilnius
+        countryCode:
+          type: string
+          description: Country code of a parcel machine's address. 2 characters ISO
+            code
+          example: LT
+          maxLength: 2
+          minLength: 2
+        field1:
+          type: string
+          description: 1st part of a free text parcel machine's address
+        field2:
+          type: string
+          description: 2nd part of a free text parcel machine's address
+        field3:
+          type: string
+          description: 3rd part of a free text parcel machine's address
+        zipCode:
+          type: string
+          description: Zip code of a parcel machine's address
+          example: "08406"
+        latitude:
+          type: string
+          description: Latitude of a parcel machine's address
+          example: 54.699227
+        longitude:
+          type: string
+          description: Longitude of a parcel machine's address
+          example: 25.265162
+      required:
+      - countryCode
+    ParcelMachineResponse:
+      type: object
+      description: Data of a parcel machine
+      properties:
+        id:
+          type: string
+          description: Unique ID of a parcel machine
+          example: LT9999
+        shortDescription:
+          type: string
+          description: Short deccription of a parcel machine
+        longDescription:
+          type: string
+          description: Long description of a parcel machine
+        address:
+          $ref: "#/components/schemas/ParcelMachineAddressResponse"
+          description: Address of a parcel machine
+        status:
+          type: string
+          description: Enumerated status of a parcel machine. Refer to available
+          enum:
+          - PLANNED
+          - ACTIVE
+          - INACTIVE
+          - SUSPENDED
+      required:
+      - address
+      - id
+      - status
+    ListResponseParcelMachineCapacity:
+      type: object
+      properties:
+        items:
+          type: array
+          description: "\n        Items of pageable response.\n        Refer to the\
+            \ object definition for a specific response model\n    "
+          items:
+            $ref: "#/components/schemas/ParcelMachineCapacity"
+        page:
+          type: integer
+          format: int32
+          description: Page number of a pageable response
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Total items of a pageable response
+          example: 5
+        totalPages:
+          type: integer
+          format: int32
+          description: Total pages of items that exist with the requested options
+          example: 2
+        totalElements:
+          type: integer
+          format: int64
+          description: Total elements of items that exist with the requested options
+          example: 10
+      required:
+      - items
+      - page
+      - size
+      - totalElements
+      - totalPages
+    ParcelMachineCapacity:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          enum:
+          - PLANNED
+          - ACTIVE
+          - INACTIVE
+          - SUSPENDED
+        country:
+          type: string
+        city:
+          type: string
+        addressField1:
+          type: string
+        addressField2:
+          type: string
+        addressField3:
+          type: string
+        parcelMachineName:
+          type: string
+        totalBoxes:
+          type: integer
+          format: int64
+        totalAvailableBoxes:
+          type: integer
+          format: int64
+        totalXSBoxes:
+          type: integer
+          format: int64
+        totalSBoxes:
+          type: integer
+          format: int64
+        totalMBoxes:
+          type: integer
+          format: int64
+        totalLBoxes:
+          type: integer
+          format: int64
+        totalXLBoxes:
+          type: integer
+          format: int64
+        totalAvailableXSBoxes:
+          type: integer
+          format: int64
+        totalAvailableSBoxes:
+          type: integer
+          format: int64
+        totalAvailableMBoxes:
+          type: integer
+          format: int64
+        totalAvailableLBoxes:
+          type: integer
+          format: int64
+        totalAvailableXLBoxes:
+          type: integer
+          format: int64
+        totalDefected:
+          type: integer
+          format: int64
+        totalSoiled:
+          type: integer
+          format: int64
+        totalHasParcels:
+          type: integer
+          format: int64
+        totalOnRoute:
+          type: integer
+          format: int64
+      required:
+      - country
+      - id
+      - status
+      - totalAvailableBoxes
+      - totalAvailableLBoxes
+      - totalAvailableMBoxes
+      - totalAvailableSBoxes
+      - totalAvailableXLBoxes
+      - totalAvailableXSBoxes
+      - totalBoxes
+      - totalDefected
+      - totalHasParcels
+      - totalLBoxes
+      - totalMBoxes
+      - totalOnRoute
+      - totalSBoxes
+      - totalSoiled
+      - totalXLBoxes
+      - totalXSBoxes
+    ListResponseOrderResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: "\n        Items of pageable response.\n        Refer to the\
+            \ object definition for a specific response model\n    "
+          items:
+            $ref: "#/components/schemas/OrderResponse"
+        page:
+          type: integer
+          format: int32
+          description: Page number of a pageable response
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Total items of a pageable response
+          example: 5
+        totalPages:
+          type: integer
+          format: int32
+          description: Total pages of items that exist with the requested options
+          example: 2
+        totalElements:
+          type: integer
+          format: int64
+          description: Total elements of items that exist with the requested options
+          example: 10
+      required:
+      - items
+      - page
+      - size
+      - totalElements
+      - totalPages
+    ListResponseCompanyUserResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          description: "\n        Items of pageable response.\n        Refer to the\
+            \ object definition for a specific response model\n    "
+          items:
+            $ref: "#/components/schemas/CompanyUserResponse"
+        page:
+          type: integer
+          format: int32
+          description: Page number of a pageable response
+          example: 0
+        size:
+          type: integer
+          format: int32
+          description: Total items of a pageable response
+          example: 5
+        totalPages:
+          type: integer
+          format: int32
+          description: Total pages of items that exist with the requested options
+          example: 2
+        totalElements:
+          type: integer
+          format: int64
+          description: Total elements of items that exist with the requested options
+          example: 10
+      required:
+      - items
+      - page
+      - size
+      - totalElements
+      - totalPages
+    CompanyUserRoleListResponse:
+      type: object
+      description: Response containing a list of company user roles
+      properties:
+        roles:
+          type: array
+          description: List of roles assigned to the user
+          example:
+          - name: UDROP_agentDelivery
+            description: Handles deliveries
+          - name: UDROP_agentTechnician
+            description: Performs technical maintenance
+          items:
+            $ref: "#/components/schemas/CompanyUserRoleResponse"
+      required:
+      - roles
+    CompanyUserRoleResponse:
+      type: object
+      description: Response representing a company user role
+      properties:
+        name:
+          type: string
+          description: Role name assigned to the user
+          example: UDROP_agentDelivery
+        description:
+          type: string
+          description: Optional description of the role
+          example: Handles deliveries
+      required:
+      - name
+  securitySchemes:
+    uBMS B2B Company Client:
+      type: oauth2
+      flows:
+        clientCredentials:
+          tokenUrl: http://keycloak.keycloak.svc.cluster.local:80/realms/dashboard-api/protocol/openid-connect/token
+          refreshUrl: http://keycloak.keycloak.svc.cluster.local:80/realms/dashboard-api/protocol/openid-connect/token

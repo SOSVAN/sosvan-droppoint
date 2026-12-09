@@ -1,0 +1,45 @@
+@import '../../../../../../sass/variables';
+
+.shipment-type-card {
+  width: 23.5rem;
+  .shipment-type-card-content {
+    padding: 0.938rem;
+    .shipment-title-wrapper {
+      display: flex;
+      height: 2.813rem;
+      .shipment-title {
+        font-size: $font-size-base;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+      }
+    }
+    .radio-input-wrapper {
+      display: flex;
+      height: 2rem;
+      align-items: center;
+    }
+  }
+}
+
+@media only screen and (max-width: 34.063rem) {
+  //545px
+  .shipment-type-card {
+    .card-content {
+      .title-wrapper {
+        margin-top: -0.688rem;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 25rem) {
+  //400px
+  .shipment-type-card {
+    .card-content {
+      .radio-input-wrapper {
+        flex-wrap: wrap;
+        row-gap: 0.938rem;
+      }
+    }
+  }
+}

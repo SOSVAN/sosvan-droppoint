@@ -1,0 +1,42 @@
+@import '../../../../../../../../../sass/variables';
+
+.drop-point-action-answer-container {
+  font-family: $font-family-barlow;
+  padding: 3.125rem 0;
+  text-align: center;
+
+  .drop-point-action-answer-verified-image {
+    width: 3.125rem;
+    height: auto;
+    margin-bottom: 1rem;
+  }
+
+  p {
+    font-weight: $font-weight-500;
+    font-size: $font-size-base;
+  }
+
+  p.drop-point-action-answer-text {
+    font-weight: $font-weight-500;
+    font-size: $font-size-base;
+    max-width: 23.25rem;
+    margin: auto;
+  }
+
+  .drop-point-action-answer-buttons-container {
+    margin-top: 2rem;
+    display: flex;
+    justify-content: center;
+    gap: 1.25rem;
+
+    .typeSubmitButton {
+      width: 14.1875rem;
+      margin: 0;
+    }
+
+    .whiteButton {
+      width: 11.25rem;
+      height: 2.6875rem;
+    }
+  }
+}

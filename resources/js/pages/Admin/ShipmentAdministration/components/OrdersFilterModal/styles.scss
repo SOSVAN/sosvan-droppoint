@@ -1,0 +1,58 @@
+@import '../../../../../../sass/variables';
+
+.fiter-modal-content {
+  padding: 1.125rem 1.875rem;
+  font-family: $font-family-barlow;
+  .filter-title {
+    font-weight: $font-weight-500;
+    font-size: $font-size-base;
+    margin-bottom: 0.938rem;
+  }
+  .dates-container-wrapper {
+    position: relative;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    .date-group {
+      width: 100%;
+      max-width: 9.75rem;
+    }
+    .date-group-title {
+      color: $blue-dark;
+      font-weight: $font-weight-500;
+      font-size: $font-size-14;
+    }
+    .date-container {
+      height: 2.375rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid $light-gray;
+      border-radius: 6px;
+      padding: 0px 0.625rem;
+      margin-top: 0.25rem;
+    }
+  }
+  .filter-checkboxes-group {
+    display: flex;
+    column-gap: 0.438rem;
+    margin-bottom: 0.5rem;
+  }
+  .filter-statuses-checkboxes-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: column;
+    height: 8.25rem;
+  }
+  .filter-modal-divider {
+    width: 100%;
+    border: 1px solid $light-gray;
+    margin-top: 1.125rem;
+    margin-bottom: 1.125rem;
+  }
+  .filter-modal-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}

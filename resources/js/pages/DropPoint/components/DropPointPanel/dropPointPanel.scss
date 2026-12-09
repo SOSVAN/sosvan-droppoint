@@ -1,0 +1,75 @@
+@import '../../../../../sass/variables';
+
+#dropPoint-panel-component {
+    margin: 0 auto;
+    max-width: 62.5rem;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    h3 {
+        color: $black;
+        font-size: $font-size-18;
+        font-weight: $font-weight-600;
+        margin-bottom: 3.125rem;
+        margin-top: 6.25rem;
+        text-transform: uppercase;
+        font-family: $font-family-barlow;
+        line-height: 1.35rem;
+    }
+
+    i {
+        color: $red;
+        margin-right: 0.688rem;
+    }
+
+    #dropPoint-panel-button-components {
+        display: flex;
+        flex-wrap: wrap;
+        width: 100%;
+        margin: 0px 0 6.25rem 0;
+        justify-content: flex-start;
+        gap: 2rem;
+
+        .dashboardButtonWithImage {
+            width: 100%;
+            max-width: unset;
+            margin-bottom: 0;
+
+            .card-container {
+                width: 100%;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            &.active {
+                border: 1px solid $blue-dark;
+                background-color: #eee;
+            }
+        }
+
+        .dropPoint-panel-button {
+            width: calc(50% - 16px);
+            text-decoration: none;
+            margin-bottom: 1.25rem;
+        }
+    }
+}
+
+@media only screen and (max-width: 34.063rem) {
+    //545px
+    #dropPoint-panel-button-components {
+        flex-direction: column;
+        margin: 0px 0 3.125rem 0 !important;
+
+        .dropPoint-panel-button {
+            width: 100% !important;
+            min-height: 120px;
+
+            .card {
+                min-height: 120px;
+            }
+        }
+    }
+}

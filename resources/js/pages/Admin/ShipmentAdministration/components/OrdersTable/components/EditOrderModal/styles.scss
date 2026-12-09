@@ -1,0 +1,63 @@
+@import '../../../../../../../../sass/variables';
+
+.edit-order-modal-body {
+  padding: 1.25rem;
+  font-family: $font-family-barlow;
+  .edit-order-modal-main-content {
+    .edit-order-dropdown-wrapper {
+      margin-bottom: 1.563rem;
+      p {
+        font-weight: $font-weight-500;
+        font-size: $font-size-15;
+        line-height: $line-height-18;
+      }
+      .edit-order-address-dropdowns {
+        .admin-order-edit-address-input {
+          margin-top: 0.75rem;
+        }
+        .address-selection-wrapper {
+          display: flex;
+          justify-content: space-between;
+          margin-top: 0.188rem;
+          .custom-dropdown-width {
+            width: 11.563rem;
+          }
+        }
+      }
+    }
+    .edit-order-modal-divider {
+      width: 100%;
+      border: 1px solid $light-gray;
+      margin-top: 3.125rem;
+      margin-bottom: 1.25rem;
+    }
+    .edit-order-modal-bottom-buttons {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+    }
+  }
+  .edit-order-success-response-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-500;
+    font-size: $font-size-base;
+    line-height: $line-height-18;
+    img {
+      width: 50px;
+      height: 50px;
+    }
+    p {
+      margin-top: 1.563rem;
+      margin-bottom: 2.188rem;
+      width: 14.375rem;
+      text-align: center;
+    }
+  }
+}
+.dropdown-margin {
+  margin-top: 0.938rem;
+}

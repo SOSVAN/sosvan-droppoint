@@ -1,0 +1,194 @@
+@import '../../../sass/variables';
+
+.unauthorized-user-header-container {
+  margin: 0 auto;
+  position: relative;
+  width: 90%;
+  margin-top: 1.25rem;
+  margin-bottom: 4.063rem;
+  z-index: 1;
+  .unauthorized-user-header-content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+  }
+  // .header-logo {
+
+  // }
+  .unauthorized-user-header-buttons-wrapper {
+    width: 28.125rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin: 0 auto;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 7rem;
+  }
+  .unauthorized-mobile-dropdown {
+    margin-top: 1.438rem;
+  }
+  .app-link-button {
+    margin-right: 1rem;
+    min-width: auto !important;
+    width: auto !important;
+    padding: 0 1.5rem;
+  }
+  .business-account-button {
+    min-width: auto !important;
+    width: auto !important;
+    padding: 0 1.5rem;
+  }
+}
+.unauthorized-user-section {
+  position: absolute;
+  width: 100%;
+  height: 13.649rem;
+  background-image: linear-gradient(to top, rgba(245, 246, 252, 0.103), rgba(20, 19, 20, 0.664)),
+    url('/images/nav1.jpg');
+  background-size: 100% 100%;
+  div {
+    height: 11.121rem;
+    border-bottom: 1px solid $grey-lighter-dark;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    h3 {
+      color: $white;
+      font-size: $font-size-24;
+      font-family: $font-family-barlow;
+      font-weight: $font-weight-500;
+    }
+  }
+}
+
+#auth-header-component {
+  height: 19.75rem;
+  #auth-header-upper-section {
+    background-color: $white;
+    display: flex;
+    height: 6.101rem;
+    justify-content: space-between;
+    align-items: center;
+    .header-items {
+      display: flex;
+      align-items: center;
+    }
+    #header-items-image {
+      img {
+        width: 100px;
+        height: 66.5px;
+      }
+    }
+    #header-user-container {
+      width: 100%;
+      .app-link-button {
+        margin-right: 1rem;
+        min-width: auto !important;
+        width: auto !important;
+        padding: 0 1.5rem;
+      }
+      .button-image {
+        margin-right: 0.625rem;
+        margin-top: -0.313rem;
+      }
+    }
+    .authorized-mobile-dropdown {
+      margin-right: 0.75rem;
+    }
+  }
+  #auth-header-lower-section {
+    width: 100%;
+    height: 13.649rem;
+    background-image: linear-gradient(to top, rgba(245, 246, 252, 0.103), rgba(20, 19, 20, 0.664)),
+      url('/images/nav1.jpg');
+    background-size: 100% 100%;
+    div {
+      height: 11.121rem;
+      border-bottom: 1px solid $grey-lighter-dark;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      h3 {
+        color: $white;
+        font-size: $font-size-24;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 52.5rem) {
+  // 840px
+  .unauthorized-user-header-container {
+    .header-logo {
+      width: 100px;
+      height: 66px;
+    }
+    .unauthorized-user-header-buttons-wrapper {
+      margin-left: 0;
+      top: 4rem;
+      gap: 1.5rem;
+    }
+  }
+}
+
+@media only screen and (max-width: 41.563rem) {
+  // 665px
+  .unauthorized-user-header-container {
+    .unauthorized-user-header-content-wrapper {
+      .header-language-select {
+        display: none;
+      }
+      .header-right-section {
+        .app-link-button,
+        .business-account-button {
+          display: none;
+        }
+      }
+    }
+    .unauthorized-user-header-buttons-wrapper {
+      display: none;
+    }
+  }
+  
+  // Hide panel button for business users on mobile
+  #auth-header-component.business-user {
+    #auth-header-upper-section {
+      #header-user-container {
+        .panelButton {
+          display: none;
+        }
+      }
+    }
+  }
+  
+  // Hide panel button for all users on mobile (including sender)
+  #auth-header-component {
+    #auth-header-upper-section {
+      #header-user-container {
+        .panelButton {
+          display: none;
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 768px) and (min-width: 41.564rem) {
+  // Tablet view
+  .unauthorized-user-header-container {
+    .unauthorized-user-header-buttons-wrapper {
+      top: 4.5rem;
+      gap: 2rem;
+      width: 24rem;
+    }
+  }
+  
+  .unauthorized-user-section {
+    background-size: cover;
+    background-position: center;
+  }
+}

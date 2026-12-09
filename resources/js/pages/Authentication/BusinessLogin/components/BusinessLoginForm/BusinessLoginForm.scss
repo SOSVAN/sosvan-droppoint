@@ -1,0 +1,207 @@
+@import '../../../../../../sass/variables';
+
+.business-login-container {
+  width: 100%;
+  max-width: 30rem;
+  padding: 0.938rem;
+  margin: 0 auto 3.125rem auto;
+}
+
+.business-login-card {
+  background-color: $white;
+  height: auto;
+  margin: 0;
+  border: 0.063rem solid $white;
+  border-radius: 0.375rem;
+  box-shadow: 0 0 0 0.625rem rgba(255, 255, 255, 0.51);
+  padding: 1.875rem;
+  @media(max-width: 30rem) {
+    padding: 1.25rem !important;
+  }
+}
+
+.business-login-header {
+  height: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1.5rem;
+  @media screen and (max-width: 600px) {
+    flex-wrap: wrap;
+    height: auto;
+  }
+
+  h2, h3 {
+    font-weight: $font-weight-600;
+    font-size: $font-size-16;
+    font-family: $font-family-barlow;
+    line-height: 1.2;
+    color: $dark;
+    margin: 0;
+    text-align: center;
+  }
+}
+
+.email-unique-info-box {
+  background-color: #e3f2fd;
+  border: 1px solid #2196f3;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  
+  .info-icon {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.125rem;
+  }
+  
+  .info-text {
+    color: #1976d2;
+    font-size: $font-size-14;
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-500;
+    line-height: 1.4;
+    
+    .register-external-link {
+      color: $red;
+      text-decoration: none;
+      font-weight: $font-weight-700;
+      margin-left: 0.25rem;
+      transition: color 0.3s ease;
+      
+      &:hover {
+        color: darken($red, 15%);
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: 1rem;
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: $font-weight-600;
+    color: $dark;
+    font-size: $font-size-14;
+    font-family: $font-family-barlow;
+    
+    .required {
+      color: $red;
+      font-weight: $font-weight-700;
+      margin-left: 0.25rem;
+    }
+  }
+}
+
+.form-input {
+  width: 100%;
+}
+
+.form-options {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin-top: 0.625rem;
+  margin-bottom: 0.813rem;
+  font-size: $font-size-14;
+}
+
+.forgot-password-link {
+  border: none;
+  background-color: transparent;
+  padding: 0;
+  text-align: end;
+  font-weight: $font-weight-500;
+  font-family: $font-family-barlow;
+  font-size: $font-size-15;
+  line-height: $line-height-18;
+  color: $red;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.forgot-password-link:hover {
+  color: darken($red, 15%);
+}
+
+.form-actions {
+  margin-top: 1.875rem;
+}
+
+.login-button {
+  width: 26.25rem;
+  height: 2.813rem;
+  background-color: $red;
+  border: none;
+  border-radius: 0.375rem;
+  color: $white;
+  font-weight: $font-weight-600;
+  font-family: $font-family-barlow;
+  font-size: $font-size-16;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  
+  &:hover:not(:disabled) {
+    background-color: darken($red, 10%);
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+}
+
+.form-divider {
+  display: flex;
+  align-items: center;
+  margin: 1.5rem 0;
+  color: $grey;
+  font-size: $font-size-14;
+  font-family: $font-family-barlow;
+  
+  .divider-line {
+    flex: 1;
+    height: 1px;
+    background: $border-color;
+    margin: 0 0.75rem;
+  }
+}
+
+.form-footer {
+  text-align: center;
+  color: $grey-dark;
+  font-size: $font-size-14;
+  font-family: $font-family-barlow;
+  margin-top: 1rem;
+}
+
+.register-link {
+  color: $red;
+  text-decoration: none;
+  font-weight: $font-weight-600;
+  margin-left: 0.5rem;
+  transition: color 0.3s ease;
+  
+  &:hover {
+    color: darken($red, 15%);
+  }
+}
+
+// Responsive design
+@media (max-width: 30rem) {
+  .business-login-container {
+    padding: 0.5rem;
+  }
+  
+  .login-button {
+    width: 100%;
+  }
+  
+}

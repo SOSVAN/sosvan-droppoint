@@ -1,0 +1,146 @@
+@import "../../../sass/variables";
+
+.calendar-component {
+    width: 100%;
+    position: absolute;
+    top: 68px;
+    font-family: $font-family-barlow;
+    z-index: 2;
+
+    &.is-to-calendar {
+        right: 0;
+        text-align: right;
+    }
+
+    .vc-pane {
+        min-width: 0px;
+        padding: 16px;
+    }
+
+    //For @media change this
+    .vc-pane-container {
+        width: 269px;
+    }
+
+    .vc-monthly .is-not-in-month * {
+        opacity: 1;
+        color: $grey-lighter-dark;
+        pointer-events: all;
+    }
+
+    .vc-arrow.vc-next.vc-focus,
+    .vc-arrow.vc-prev.vc-focus {
+        &:hover {
+            border-radius: 50%;
+        }
+    }
+
+    .vc-arrow.vc-next.vc-focus,
+    .vc-arrow.vc-prev.vc-focus,
+    .vc-title {
+        background-color: $white;
+        &:hover {
+            background-color: $light-blue;
+        }
+    }
+
+    .vc-header {
+        margin: 0 0 20px 0;
+
+        .vc-arrow.vc-next.vc-focus,
+        .vc-arrow.vc-prev.vc-focus {
+            margin-top: 16px;
+        }
+
+        .vc-title {
+            font-weight: $font-weight-600;
+        }
+    }
+    .vc-header.is-lg {
+        font-size: $font-size-14;
+    }
+
+    .vc-weeks {
+        padding: 0;
+    }
+
+    .vc-weekday {
+        font-weight: $font-weight-400;
+    }
+
+    .vc-highlight-bg-solid,
+    .vc-day-content:hover,
+    .vc-attr.vc-attr.vc-highlight-content-solid.vc-blue,
+    .vc {
+        background-color: $blue-dark;
+        border-radius: 4px;
+        font-weight: $font-weight-400;
+        width: 22px;
+        height: 22px;
+    }
+
+    .vc-day-content {
+        font-weight: $font-weight-400;
+
+        &:hover {
+            background-color: $light-blue;
+        }
+    }
+
+    .vc-day .vc-pointer-events-none {
+        pointer-events: all;
+    }
+
+    .vc-focus:focus-within {
+        box-shadow: none;
+
+        &:hover {
+            background-color: initial;
+        }
+    }
+
+    .vc-disabled {
+        cursor: not-allowed;
+
+        &:hover {
+            background-color: initial;
+        }
+    }
+
+    .vc-dot {
+        background-color: $blue-dark;
+        position: absolute;
+    }
+
+    //When clicked on year/month
+    .vc-popover-content {
+        background-color: $white;
+        padding: 10px;
+
+        .vc-nav-title,
+        .vc-nav-item,
+        .vc-nav-arrow {
+            &:hover {
+                background-color: $light-blue;
+            }
+        }
+
+        .vc-nav-items {
+            margin-top: 5px;
+            grid-row-gap: 5px;
+
+            .vc-nav-item {
+                font-weight: $font-weight-400;
+
+                &.is-current {
+                    color: $white;
+                    background-color: $light-gray;
+                }
+
+                &.is-active {
+                    background-color: $blue-dark;
+                }
+            }
+        }
+    }
+}

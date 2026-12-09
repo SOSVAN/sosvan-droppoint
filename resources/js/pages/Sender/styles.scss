@@ -1,0 +1,91 @@
+@import '../../../sass/variables';
+
+#sender-panel-component {
+  margin: 5rem auto;
+  max-width: 62.5rem;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  #sender-panel-card-component {
+    margin: 0 0 6.25rem 0;
+    width: 100%;
+    .img-text-wrapper {
+      display: flex;
+      margin-bottom: 2.5rem;
+      h3 {
+        color: $black;
+        font-size: $font-size-18;
+        font-weight: $font-weight-600;
+        font-family: $font-family-barlow;
+        margin-left: 0.625rem;
+        text-transform: uppercase;
+      }
+    }
+    a {
+      max-width: 23.5rem;
+      width: 100%;
+      text-decoration: none;
+    }
+    .card-new {
+      border-radius: 0.375rem;
+      border: 0.063rem solid #e5f3f3;
+      background: #fff;
+      box-shadow: 0px 0.313rem 1.25rem 0px rgba(0, 0, 0, 0.13);
+      padding: 0.938rem;
+      box-sizing: border-box;
+      max-width: 23.5rem;
+      width: 100%;
+      height: unset;
+      @media (max-width: 30rem) {
+        //480px
+        max-width: unset;
+        height: unset;
+      }
+      .sender-card {
+        display: flex;
+        justify-content: space-between;
+        height: 6.563rem !important;
+        h3 {
+          font-size: $font-size-18;
+          font-weight: $font-weight-600;
+          font-family: $font-family-barlow;
+          color: $grey-dark;
+          line-height: 1.35rem;
+          margin-bottom: 0.438rem;
+        }
+        span {
+          font-size: $font-size-14;
+          font-weight: $font-weight-400;
+          font-family: $font-family-barlow;
+          color: $blue-dark;
+          text-decoration: none;
+        }
+        .parcel-image {
+          display: flex;
+          align-items: flex-end;
+          height: inherit;
+        }
+      }
+    }
+  }
+  #sender-panel-table-component {
+    width: 100%;
+    h3 {
+      font-size: $font-size-18;
+      font-weight: $font-weight-600;
+      font-family: $font-family-barlow;
+      color: $grey-dark;
+      line-height: 1.35rem;
+      margin-bottom: 3.125rem;
+      text-transform: uppercase;
+    }
+  }
+}
+
+@media only screen and (max-width: 65.125rem) {
+  //1042px
+  .page {
+    padding: 0 1.469rem;
+  }
+}

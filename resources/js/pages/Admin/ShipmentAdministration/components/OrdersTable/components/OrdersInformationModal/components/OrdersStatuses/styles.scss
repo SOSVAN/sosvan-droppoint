@@ -1,0 +1,16 @@
+@import '../../../../../../../../../../sass/variables';
+
+.orders-statuses-wrapper {
+  display: flex;
+  justify-content: space-between;
+  font-family: $font-family-barlow;
+  .orders-statuses-item {
+    display: flex;
+    align-items: center;
+    column-gap: 0.438rem;
+    span {
+      font-weight: $font-weight-500;
+      font-size: $font-size-base;
+    }
+  }
+}

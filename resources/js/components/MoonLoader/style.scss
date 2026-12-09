@@ -1,0 +1,22 @@
+@import '../../../sass/variables';
+
+.moonloader-spinner {
+    margin: 43px auto;
+    width: 33px;
+    height: 33px;
+    .v-moon1 {
+      width: 100% !important;
+      height: 100% !important;
+    }
+    .v-moon2 {
+      background-color: $blue-dark !important;
+      height: 4.57143px !important;
+      width: 4.57143px !important;
+      top: 15.7143px !important;
+    }
+    .v-moon3 {
+      border: 4.57143px solid rgba($blue-dark, 0.9) !important;
+      width: 100% !important;
+      height: 100% !important;
+    }
+  }

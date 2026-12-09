@@ -1,0 +1,23 @@
+@import '../../../../../../../../../../sass/variables';
+
+.orders-information-modal-divider {
+  width: 100%;
+  border: 1px solid $light-gray;
+  margin: 1.563rem 0px;
+}
+.orders-information-wrapper {
+  display: flex;
+  margin-bottom: 0.938rem;
+  .orders-information-name {
+    width: 100%;
+    max-width: 9.375rem;
+    font-weight: $font-weight-500;
+    font-size: $font-size-15;
+    line-height: $line-height-18;
+    font-family: $font-family-barlow;
+  }
+  span {
+    width: 100%;
+    max-width: 18.75rem;
+  }
+}

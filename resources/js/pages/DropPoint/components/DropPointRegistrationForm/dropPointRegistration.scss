@@ -1,0 +1,167 @@
+@import '../../../../../sass/variables';
+
+.register-form-container {
+  width: 100%;
+  max-width: 30rem;
+  padding: 0.938rem;
+  margin-bottom: 7.5rem;
+  #drop-point-register-form {
+    background-color: $white;
+    height: auto;
+    margin: 0;
+    border: 1px solid $white;
+    border-radius: 0.375rem;
+    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.51);
+    z-index: 1;
+    padding: 1.875rem;
+    @media (max-width: 480px) {
+      padding: 1.25rem;
+    }
+    
+    .drop-point-type-selection {
+      margin-bottom: 2rem;
+      
+      h4 {
+        font-weight: $font-weight-600;
+        font-size: $font-size-16;
+        font-family: $font-family-barlow;
+        margin-bottom: 1rem;
+        color: $grey-dark;
+      }
+      
+      .radio-group {
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+        
+        .radio-option {
+          display: flex;
+          align-items: center;
+          gap: 0.5rem;
+          cursor: pointer;
+          
+          input[type="radio"] {
+            width: 1.2rem;
+            height: 1.2rem;
+            accent-color: $red;
+            cursor: pointer;
+          }
+          
+          label {
+            font-size: $font-size-14;
+            font-family: $font-family-barlow;
+            color: $grey-dark;
+            cursor: pointer;
+            user-select: none;
+          }
+        }
+      }
+    }
+    
+    .checkbox-component {
+      gap: 0.5rem;
+      align-items: flex-start;
+
+      input[type='checkbox'] {
+        margin-top: 3px;
+      }
+    }
+    .register-form-containers {
+      width: 100%;
+      display: flex;
+      margin: auto;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 50px;
+      span {
+        a {
+          color: $red;
+          cursor: pointer;
+        }
+      }
+    }
+    .terms-of-use-container {
+      margin-top: 24px;
+    }
+    #register-form-header {
+      align-items: start;
+      height: 2.75rem;
+      margin-bottom: 0.813rem;
+      margin-top: unset;
+      h3 {
+        font-weight: $font-weight-700;
+        font-size: $font-size-20;
+        font-family: $font-family-barlow;
+        line-height: 26px;
+      }
+    }
+    .register-form-button {
+      margin-top: 32px;
+
+      .button-default {
+        padding: 12px 0px;
+      }
+    }
+  }
+
+  .dropPoint-register-inputs-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    #drop-point-register-form-inputs {
+      margin-top: unset;
+      margin-bottom: unset;
+
+      .register-form-input {
+        display: flex;
+        gap: 0.25rem;
+        flex-direction: column;
+        width: 100%;
+        margin-bottom: unset !important;
+
+        .input-prefix {
+          position: absolute;
+          display: inline-block;
+          top: 2.41rem!important;
+          left: 0.5rem;
+          z-index: 1;
+          font-size: 0.938rem;
+        }
+        input#phone {
+          position: relative;
+          text-indent: 2.188rem;
+        }
+
+        .error-wrapper {
+          position: unset;
+        }
+      }
+      .dropdown-container {
+        width: 100%;
+        z-index: 1;
+
+        .dropdown-title {
+          font-family: $font-family-barlow;
+          font-size: 1rem;
+          font-weight: $font-weight-500;
+          margin-bottom: 0;
+        }
+
+        .dropdown-button {
+          height: 2.5rem;
+          margin-top: 0.25rem;
+        }
+        .dropdown-button,
+        .dropdown-selection {
+          border: 0.004rem solid $grey-light;
+          border-radius: 0.3125rem;
+          width: 100%;
+        }
+      }
+    }
+    #drop-point-register-form-inputs:nth-child(2) {
+      display: none !important;
+    }
+  }
+}

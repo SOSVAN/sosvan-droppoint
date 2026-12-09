@@ -1,0 +1,58 @@
+@import '../../../sass/variables';
+
+.dropdown {
+  z-index: 1;
+  position: relative;
+  .dropdownMenuButton {
+    width: 5.875rem;
+    height: 3rem;
+    background-color: rgba($dark, 0.3);
+    border: 1px solid rgba($dark, 0.3);
+    border-radius: 0.188rem;
+    .current-language-image {
+      width: 2.188rem;
+      height: 1rem;
+      display: inline-block;
+      margin-top: -0.188rem;
+    }
+    .current-language-name {
+      margin-left: 0.125rem;
+      font-size: $font-size-base;
+      font-weight: $font-weight-400;
+      font-family: $font-family-barlow;
+      display: inline-block;
+      color: $white;
+    }
+    .arrow-down-icon {
+      margin-left: 0.5rem;
+    }
+  }
+  .language-select-dropdown-items {
+    position: absolute;
+    ul {
+      max-width: 5.875rem;
+      min-width: 5.875rem;
+      white-space: nowrap;
+      list-style: none;
+      width: 100%;
+      background-color: rgba($dark, 0.3);
+      border: 1px solid rgba($dark, 0.3);
+      border-radius: 3px;
+      padding: 0;
+      overflow: hidden;
+      li {
+        width: 100%;
+        cursor: pointer;
+        color: $white;
+        padding: 0.313rem 0.438rem;
+        .language-image {
+          width: 2.813rem;
+          height: 1.875rem;
+        }
+      }
+      li:hover {
+        background: $grey;
+      }
+    }
+  }
+}

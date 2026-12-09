@@ -1,0 +1,148 @@
+@import '../../../../../../../../sass/variables';
+
+.business-shipment-info-wrapper {
+  font-family: $font-family-barlow;
+  width: 100%;
+  
+  .business-shipment-info-card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background: #ffffff;
+    border-radius: 12px;
+    
+    .business-shipment-info-content {
+      padding: 3rem 1rem;
+      
+      .business-title-wrapper {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.5rem;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        
+        .title {
+          font-size: $font-size-base;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-500;
+          margin: 0;
+        }
+        
+        .pricing-button {
+          font-size: 14px;
+          font-weight: 600;
+          color: #e74c3c;
+          background-color: transparent;
+          border: 2px solid #e74c3c;
+          border-radius: 0.5rem;
+          padding: 0.6rem 1.2rem;
+          cursor: pointer;
+          transition: all 0.3s ease;
+          min-width: 200px;
+          white-space: nowrap;
+          max-width: 280px;
+          font-family: 'Barlow', sans-serif;
+          width: fit-content;
+          
+          &:hover {
+            background-color: #e74c3c;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(231, 76, 60, 0.3);
+          }
+          
+          &:active {
+            transform: translateY(0);
+          }
+        }
+      }
+      
+      .business-flex-container {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        
+        @media (min-width: 768px) {
+          flex-direction: row;
+          justify-content: space-between;
+          gap: 2rem;
+        }
+        
+        .pickup-section,
+        .dropoff-section {
+          flex: 1;
+          
+          .business-input-wrapper {
+            margin-bottom: 1.25rem;
+            
+            .business-data-title-wrapper {
+              margin-bottom: 0.5rem;
+              
+              .data-title {
+                font-size: $font-size-14;
+                font-weight: $font-weight-500;
+                color: $grey-dark;
+                font-family: $font-family-barlow;
+              }
+            }
+            
+            .map-button-wrapper {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              margin-top: 2rem;
+              cursor: pointer;
+              
+              img {
+                width: 16px;
+                height: 16px;
+              }
+              
+              .droppoints-map-opener {
+                font-size: $font-size-14;
+                color: $red;
+                font-weight: $font-weight-500;
+                font-family: $font-family-barlow;
+                
+                &:hover {
+                  text-decoration: underline;
+                }
+              }
+            }
+          }
+        }
+        
+        .office-pickup-info {
+          flex: 1;
+          
+          .business-data-title-wrapper {
+            margin-bottom: 0.5rem;
+            
+            .data-title {
+              font-size: $font-size-14;
+              font-weight: $font-weight-500;
+              color: $grey-dark;
+              font-family: $font-family-barlow;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Custom input styles for business shipment info
+.business-shipment-info-wrapper {
+  .form-input {
+    input {
+      width: 100% !important;
+      box-shadow: none !important;
+      border: 1px solid #e5e7eb !important;
+      
+      &:focus {
+        border: 1px solid #2e181a !important;
+        box-shadow: none !important;
+      }
+    }
+  }
+}

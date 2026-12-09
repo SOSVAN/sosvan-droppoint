@@ -1,0 +1,65 @@
+@import '../../../../../sass/variables';
+
+.header-dropdown-container {
+  position: relative;
+  .user-image {
+    width: 2.188rem;
+    height: 2.188rem;
+    border-radius: 50%;
+    margin-right: 0.625rem;
+    margin-left: 1.563rem;
+  }
+  .dropdown-button {
+    border: none;
+    background: transparent;
+    margin-right: 1.063rem;
+    .button-title {
+      font-family: $font-family-barlow;
+      font-weight: $font-weight-500;
+      font-size: $font-size-base;
+      margin-right: 0.625rem;
+    }
+  }
+  
+  // Hide header dropdown on mobile
+  @media only screen and (max-width: 41.563rem) {
+    display: none;
+  }
+  .header-dropdown-content {
+    position: absolute;
+    width: 100%;
+    width: 11.25rem;
+    height: 5.75rem;
+    background-color: $white;
+    right: 0.938rem;
+    border-radius: 0.625rem;
+    box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+    ul {
+      padding: 0;
+      margin-top: 0.75rem;
+      li {
+        margin-left: 0.938rem;
+        font-family: $font-family-barlow;
+        font-weight: $font-weight-500;
+        font-size: $font-size-base;
+        cursor: pointer;
+        .arrow-right-icon {
+          width: 0.75rem;
+          height: 0.438rem;
+          float: right;
+          margin-top: 0.5rem;
+          margin-right: 0.938rem;
+        }
+      }
+      li:hover {
+        color: $blue-dark;
+      }
+      .dropdown-content-border {
+        border: 1px solid $light-gray;
+        margin-top: 0.813rem;
+        margin-bottom: 0.625rem;
+        margin-left: -0.938rem;
+      }
+    }
+  }
+}

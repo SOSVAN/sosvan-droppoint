@@ -1,0 +1,46 @@
+@import '../../../sass/variables';
+
+.pagination-component {
+  padding-top: 0.75rem;
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-family: $font-family-barlow;
+
+  button {
+    box-shadow: 0rem 0.313rem 1.375rem 0rem rgba(0, 0, 0, 0.05);
+    color: $black;
+    font-size: $font-size-15;
+    padding: 0.531rem 0.938rem;
+    cursor: pointer;
+    border: 0.063rem solid $light-blue;
+    border-radius: 0.188rem;
+    background-color: $white;
+    font-weight: $font-weight-400;
+
+    &:hover {
+      background-color: $light-blue;
+    }
+  }
+
+  button:disabled {
+    color: $silver-gray;
+    cursor: not-allowed;
+    &:hover {
+      background-color: $white;
+    }
+  }
+
+  button.active {
+    outline: none;
+    background-color: $light-blue;
+  }
+}
+
+@media only screen and (max-width: 34.063rem) {
+  //545px
+  .pagination-component {
+    display: none;
+  }
+}

@@ -1,0 +1,58 @@
+@import '../../../sass/variables';
+
+.steps-container {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-top: 4.688rem;
+  .step-wrapper {
+    display: flex;
+    align-items: center;
+    .dashed-steps-border {
+      border: 1px dashed $grey-dark;
+      width: 4.063rem;
+      margin-right: 1.125rem;
+      margin-left: 1.125rem;
+    }
+    .number-circle {
+      background-color: $blue-dark;
+      border-radius: 50%;
+      width: 1.25rem;
+      height: 1.25rem;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: $white;
+      font-weight: bold;
+      margin-right: 0.625rem;
+    }
+    .step-name {
+      color: $grey-dark;
+      font-size: $font-size-base;
+      font-family: $font-family-barlow;
+      font-weight: $font-weight-500;
+      line-height: $line-height-18;
+    }
+  }
+}
+
+@media only screen and (max-width: 48.75rem) {
+  //780px
+  .steps-container {
+    .step-wrapper {
+      .number-circle {
+        margin-right: 0px;
+      }
+      .step-name {
+        display: none;
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 41.563rem) {
+  // 665px
+  .steps-container {
+    margin-top: 6.563rem;
+  }
+}

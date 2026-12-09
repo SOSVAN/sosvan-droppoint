@@ -1,0 +1,10 @@
+@import '../../../sass/variables';
+
+.phone-input-container {
+    .m-input-wrapper-right {
+        padding-right: unset;
+    }
+    .maz-flex-1 {
+        flex: 1 1 auto;
+    }
+}

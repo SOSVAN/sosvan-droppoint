@@ -1,0 +1,980 @@
+{
+    "openapi": "3.0.0",
+    "info": {
+        "title": "Sosvan",
+        "version": "0.1"
+    },
+    "paths": {
+        "/api/register": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Register",
+                "description": "Create new user",
+                "operationId": "register",
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "path",
+                        "description": "User name",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "surname",
+                        "in": "path",
+                        "description": "User surname",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "phone",
+                        "in": "path",
+                        "description": "User phone",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "email",
+                        "in": "path",
+                        "description": "User email",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "password",
+                        "in": "path",
+                        "description": "User password, password must contain capitalized letter, lower case letter, number and symbol",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "password_confirmation",
+                        "in": "path",
+                        "description": "User password confirmation",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "registration_type",
+                        "in": "path",
+                        "description": "User registration type",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "enum": [
+                                "driver",
+                                "sender"
+                            ]
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/login": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Login",
+                "description": "user login",
+                "operationId": "login",
+                "parameters": [
+                    {
+                        "name": "email",
+                        "in": "path",
+                        "description": "User email",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "password",
+                        "in": "path",
+                        "description": "User password",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Successful operation"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/api/logout": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Logout",
+                "description": "Logout authenticated user",
+                "operationId": "logout",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/api/refresh": {
+            "post": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Refresh",
+                "description": "Refresh authenticated user token",
+                "operationId": "refresh",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    },
+                    "401": {
+                        "description": "Unauthenticated"
+                    }
+                }
+            }
+        },
+        "/api/account/verify/{token}": {
+            "get": {
+                "tags": [
+                    "Auth"
+                ],
+                "summary": "Verify account",
+                "description": "User email verification after registration",
+                "operationId": "verifyAccount",
+                "parameters": [
+                    {
+                        "name": "token",
+                        "in": "query",
+                        "description": "verification token",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/driver-settings/save": {
+            "post": {
+                "tags": [
+                    "Driver settings"
+                ],
+                "summary": "Update or create driver settings",
+                "description": "Update or create driver settings",
+                "operationId": "updateOrCreate",
+                "parameters": [
+                    {
+                        "name": "driver_id",
+                        "in": "path",
+                        "description": "Driver id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "delivery_type",
+                        "in": "path",
+                        "description": "Order type",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pickup_cities",
+                        "in": "path",
+                        "description": "Pickup cities",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "example": 1
+                            }
+                        }
+                    },
+                    {
+                        "name": "delivery_cities",
+                        "in": "path",
+                        "description": "Order cities",
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer",
+                                "example": 1
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/drop-point/receive-sender-order": {
+            "post": {
+                "tags": [
+                    "Drop point"
+                ],
+                "summary": "Receive sender orders",
+                "description": "Receive sender orders",
+                "operationId": "receiveSenderOrder",
+                "parameters": [
+                    {
+                        "name": "shipment_code",
+                        "in": "path",
+                        "description": "shipment_code",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/drop-point/pickup-shipments": {
+            "post": {
+                "tags": [
+                    "Drop point"
+                ],
+                "summary": "Driver pickup shipments",
+                "description": "Driver pickup shipments",
+                "operationId": "pickupShipments",
+                "parameters": [
+                    {
+                        "name": "driver_code",
+                        "in": "path",
+                        "description": "diver_code",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/drop-point/deliver-shipments": {
+            "post": {
+                "tags": [
+                    "Drop point"
+                ],
+                "summary": "Driver deliver shipments",
+                "description": "Driver deliver shipments",
+                "operationId": "deliverShipments",
+                "parameters": [
+                    {
+                        "name": "deliver_shipments_codes",
+                        "in": "path",
+                        "description": "deliver_shipments_codes",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "string"
+                            }
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/drop-point/complete-pickup": {
+            "post": {
+                "tags": [
+                    "Drop point"
+                ],
+                "summary": "Recipient receives a shipment",
+                "description": "Recipient receives a shipment",
+                "operationId": "completePickup",
+                "parameters": [
+                    {
+                        "name": "recipient_code",
+                        "in": "path",
+                        "description": "recipient_code",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/create": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Create new order",
+                "description": "Create new order",
+                "operationId": "create",
+                "parameters": [
+                    {
+                        "name": "pickup_city_id",
+                        "in": "path",
+                        "description": "Pickup city id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "delivery_city_id",
+                        "in": "path",
+                        "description": "Order city id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "price",
+                        "in": "path",
+                        "description": "Order price",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "delivery_type_id",
+                        "in": "path",
+                        "description": "Order type id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "pickup_id",
+                        "in": "path",
+                        "description": "pickup drop point id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "drop_off_id",
+                        "in": "path",
+                        "description": "drop off drop point id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "recipient_phone",
+                        "in": "path",
+                        "description": "recipient phone",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "order_weight",
+                        "in": "path",
+                        "description": "order weight",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "item_price",
+                        "in": "path",
+                        "description": "item price",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "order_description",
+                        "in": "path",
+                        "description": "order description",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "order_type",
+                        "in": "path",
+                        "description": "order type",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Get orders",
+                "description": "Get orders all for admin, by settings for driver",
+                "operationId": "index",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/{orderId}": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Get order by id",
+                "description": "Get order by id",
+                "operationId": "show",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "description": "order id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/driver/{driverId}": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Get all driver orders",
+                "description": "Get all driver orders",
+                "operationId": "getAllDriverOrders",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "query",
+                        "description": "driver id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/additional-filter": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Append orders with additional filter",
+                "description": "Append orders with additional filter",
+                "operationId": "appendAdditionalFilteredOrders",
+                "parameters": [
+                    {
+                        "name": "pickup_cities_ids",
+                        "in": "path",
+                        "description": "Pickup cities ids",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    {
+                        "name": "delivery_cities_ids",
+                        "in": "path",
+                        "description": "Order cities ids",
+                        "required": true,
+                        "schema": {
+                            "type": "array",
+                            "items": {
+                                "type": "integer"
+                            }
+                        }
+                    },
+                    {
+                        "name": "driver_id",
+                        "in": "path",
+                        "description": "Driver id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/extend-reservation": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Extend reservation",
+                "description": "Extend reservation",
+                "operationId": "extendReservation",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Order id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "reservation_extension",
+                        "in": "path",
+                        "description": "Reservation extension",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/update-status": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Update order status",
+                "description": "Update order status",
+                "operationId": "updateOrderStatus",
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "Order id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "driver_id",
+                        "in": "path",
+                        "description": "Driver id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "status",
+                        "in": "path",
+                        "description": "Status ",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/by-cities": {
+            "get": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Get orders count grouped by city",
+                "description": "Get orders count grouped by city",
+                "operationId": "getOrdersCountByCities",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/sender/{sender_id}": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Get all sender orders",
+                "description": "Get all sender orders",
+                "operationId": "getAllSenderOrders",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/reserve/{driver_id}/{order_id}": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Reserve order",
+                "description": "Reserve order",
+                "operationId": "reserveOrder",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/payment/{order_id}": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Order payment callback api",
+                "description": "Order payment callback api",
+                "operationId": "orderPayment",
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/order/update/{id}": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Update order",
+                "description": "Update order",
+                "operationId": "update",
+                "parameters": [
+                    {
+                        "name": "pickup_city_id",
+                        "in": "path",
+                        "description": "Pickup city id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "delivery_city_id",
+                        "in": "path",
+                        "description": "Order city id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "price",
+                        "in": "path",
+                        "description": "Order price",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "delivery_type_id",
+                        "in": "path",
+                        "description": "Order type id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "pickup_id",
+                        "in": "path",
+                        "description": "pickup drop point id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "drop_off_id",
+                        "in": "path",
+                        "description": "drop off drop point id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "recipient_phone",
+                        "in": "path",
+                        "description": "recipient phone",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "order_weight",
+                        "in": "path",
+                        "description": "order weight",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "item_price",
+                        "in": "path",
+                        "description": "item price",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "order_description",
+                        "in": "path",
+                        "description": "order description",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "order_type",
+                        "in": "path",
+                        "description": "order type",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/translations/{locale}": {
+            "get": {
+                "tags": [
+                    "Translations"
+                ],
+                "summary": "Get translations by locale",
+                "description": "Get translations by locale",
+                "operationId": "getTranslations",
+                "parameters": [
+                    {
+                        "name": "locale",
+                        "in": "query",
+                        "description": "locale",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        },
+        "/api/unregistered-user/order/create": {
+            "post": {
+                "tags": [
+                    "Orders"
+                ],
+                "summary": "Create new order with unregistered user",
+                "description": "IF delivery_type_id = 1 then drop_off_id is 'required'. IF delivery_type_id = 2 then drop_off_address is 'required'",
+                "operationId": "guestCreate",
+                "parameters": [
+                    {
+                        "name": "phone",
+                        "in": "path",
+                        "description": "guest phone",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "email",
+                        "in": "path",
+                        "description": "guest email",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "pickup_city_id",
+                        "in": "path",
+                        "description": "Pickup city id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "delivery_city_id",
+                        "in": "path",
+                        "description": "Order city id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "price",
+                        "in": "path",
+                        "description": "Order price",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    },
+                    {
+                        "name": "delivery_type_id",
+                        "in": "path",
+                        "description": "Order type id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "pickup_id",
+                        "in": "path",
+                        "description": "pickup drop point id",
+                        "required": true,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "drop_off_id",
+                        "in": "path",
+                        "description": "drop off drop point id",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "drop_off_address",
+                        "in": "path",
+                        "description": "drop off address",
+                        "required": false,
+                        "schema": {
+                            "type": "integer"
+                        }
+                    },
+                    {
+                        "name": "recipient_phone",
+                        "in": "path",
+                        "description": "recipient phone",
+                        "required": true,
+                        "schema": {
+                            "type": "number"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Success"
+                    }
+                }
+            }
+        }
+    }
+}

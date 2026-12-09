@@ -1,0 +1,22 @@
+@import '../../../../../../../sass/variables';
+
+.drop-point-action-container {
+   width: 100%;
+
+   .drop-point-action-header {
+        border-top: 1px solid $light-gray;
+        border-bottom: 1px solid $light-gray;
+        padding: 0.90625rem 1.484375rem; 
+        display: flex;
+
+        img {
+            width: 1.40625rem; 
+            height: auto;
+            margin-right: 0.921875rem; 
+        }
+
+        h3 {
+            margin: 0 !important;
+        }
+   }
+}

@@ -1,0 +1,131 @@
+@import '../../../sass/variables';
+
+.modal-mask {
+  position: fixed;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: table;
+  transition: opacity 0.3s ease;
+  .modal-wrapper {
+    display: table-cell;
+    vertical-align: middle;
+    padding: 0.625rem;
+    .modal-container {
+      margin: 0 auto;
+      width: 100%;
+      background-color: #fff;
+      border-radius: 0.375rem;
+      box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.33);
+      transition: all 0.3s ease;
+      font-family: Helvetica, Arial, sans-serif;
+      overflow: visible;
+      .modal-header {
+        justify-content: center;
+        h3 {
+          font-size: $font-size-18;
+          font-family: $font-family-barlow;
+          font-weight: $font-weight-500;
+          line-height: 1.35rem;
+          margin-top: 0;
+          color: $black;
+        }
+        p {
+          display: flex;
+          gap: 0.75rem;
+          align-items: center;
+          color: $grey-dark;
+          font-family: $font-family-barlow;
+          font-size: $font-size-15;
+          font-weight: $font-weight-500;
+        }
+      }
+
+      .modal-body {
+        margin: 0 auto;
+        width: 100%;
+      }
+      .modal-close-button-wrapper {
+        display: flex;
+        justify-content: flex-end;
+        height: 2.375rem;
+        align-items: flex-end;
+        margin-right: 0.625rem;
+      }
+      .modal-close-button-wrapper-border {
+        display: flex;
+        justify-content: space-between;
+        height: 3.125rem;
+        padding: 0px 1.25rem 0px 1.25rem;
+        border-bottom: 0.063rem solid $light-gray;
+        .modal-icon {
+          margin-right: 0.5rem;
+        }
+      }
+      .modal-close-button {
+        font-size: $font-size-20;
+        font-weight: $font-weight-500;
+        border: none;
+        background-color: rgba($white, 0.1);
+      }
+      .border {
+        width: 100%;
+        border: 1px solid $light-gray;
+      }
+      .modal-body::-webkit-scrollbar {
+        width: 0.688rem;
+      }
+
+      /* Track */
+      .modal-body::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: 0.188rem;
+        margin: 1.25rem;
+      }
+
+      /* Handle */
+      .modal-body::-webkit-scrollbar-thumb {
+        background: $red;
+        border-radius: 0.188rem;
+        border-right: 0.375rem white solid;
+      }
+
+      /* Handle on hover */
+      .modal-body::-webkit-scrollbar-thumb:hover {
+        background: $red;
+      }
+      .modal-body::-webkit-scrollbar-track-piece:end {
+        background: rgba($grey-dark, 0.1);
+        border-right: 0.375rem white solid;
+      }
+
+      .modal-body::-webkit-scrollbar-track-piece:start {
+        background: rgba($grey-dark, 0.1);
+        border-right: 0.375rem white solid;
+      }
+    }
+  }
+}
+
+/*
+ * The following styles are auto-applied to elements with
+ * transition="modal" when their visibility is toggled
+ * by Vue.js.
+ *
+ * You can easily play with the modal transition by editing
+ * these styles.
+ */
+
+.modal-enter-from,
+.modal-leave-to {
+  opacity: 0;
+}
+
+.modal-enter-active .modal-container,
+.modal-leave-active .modal-container {
+  -webkit-transform: scale(1.1);
+  transform: scale(1.1);
+}

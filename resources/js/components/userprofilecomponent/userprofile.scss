@@ -1,0 +1,219 @@
+@import '../../../sass/variables';
+
+.userprofile-container {
+  font-family: $font-family-barlow;
+  padding: 6.25rem 0;
+  max-width: 69.095rem;
+  width: 100%;
+
+  .userprofile-icon-and-title {
+    display: flex;
+    align-items: center;
+    border-bottom: 0.0625rem solid $light-gray;
+    padding-bottom: 1.40625rem;
+
+    img {
+      margin-right: 0.6875rem;
+    }
+
+    .userprofile-page-title {
+      text-transform: uppercase;
+      font-weight: $font-weight-600;
+      font-size: $font-size-18;
+      color: $grey-dark;
+    }
+  }
+
+  .userprofile-user-image-container {
+    width: 6.25rem;
+    height: 6.25rem;
+    border-radius: 50%;
+    overflow: hidden;
+    margin: 3.125rem 0;
+    @media (max-width: 46.125rem) {
+      //738px
+      margin: 1.25rem auto 1.25rem auto;
+    }
+    position: relative;
+
+    &:hover .userprofile-select-profile-photo {
+      display: block;
+      cursor: pointer;
+    }
+
+    .userprofile-profile-photo {
+      width: inherit;
+      height: inherit;
+    }
+
+    .userprofile-select-profile-photo {
+      display: none;
+      width: 100%;
+      position: absolute;
+      left: 0;
+      bottom: -0.125rem;
+    }
+  }
+
+  .userprofile-form-container {
+    width: 100%;
+    border-top: 0.0625rem solid $light-gray;
+    padding-top: 3.125rem;
+    color: $dark;
+    padding-bottom: 1.4375rem;
+
+    .userprofile-contact-info-title {
+      font-size: $font-size-base;
+      font-weight: $font-weight-500;
+    }
+
+    .userprofile-inputs {
+      border-bottom: 0.0625rem solid $light-gray;
+
+      .userprofile-input-groups {
+        font-size: 0.9375rem;
+        margin-top: 2rem;
+        display: flex;
+        justify-content: space-between;
+        width: 100%;
+        gap: 52px;
+        @media (max-width: 46.125rem) {
+          //738px
+          flex-direction: column;
+          gap: 2rem;
+        }
+
+        .form-input {
+          display: flex;
+          flex-direction: column;
+          max-width: 32.875rem;
+          width: 100%;
+          @media (max-width: 46.125rem) {
+            //738px
+            max-width: unset;
+          }
+
+          p {
+            font-weight: $font-weight-500;
+            margin-bottom: 0.5rem;
+          }
+
+          input {
+            height: 2.6875rem;
+            border: 0.0625rem solid $light-gray;
+            border-radius: 0.3125rem;
+            padding: 0.8125rem 0.625rem 0.75rem 0.625rem;
+
+            &:focus {
+              outline: none;
+            }
+          }
+          .error-wrapper {
+            position: unset;
+          }
+          .input-prefix {
+            position: absolute;
+            display: inline-block;
+            top: 2.5rem;
+            left: 0.5rem;
+            z-index: 1;
+            font-size: 0.938rem;
+          }
+          input#phone {
+            text-indent: 0.6rem;
+          }
+        }
+
+        .drop-points-inputs {
+          width: 100%;
+          .drop-point-cities {
+            .dropdown-title {
+              font-weight: $font-weight-500;
+              margin-bottom: 0.5rem;
+            }
+
+            .dropdown-button {
+              height: 2.6875rem;
+              border: 0.0625rem solid rgb(217, 217, 217);
+              border-radius: 0.3125rem;
+              padding: 0.8125rem 0.625rem 0.75rem;
+              width: unset;
+              margin-top: 0.5rem;
+            }
+            .dropdown-selection {
+              width: 100%;
+              z-index: 3;
+            }
+          }
+        }
+      }
+
+      .work-hours-container {
+        margin-top: 2rem;
+        p {
+          font-weight: 500; 
+          margin-bottom: 0.5rem;
+          font-size: 1rem;
+        }
+      }
+
+      .userprofile-submit-container {
+        display: flex;
+        justify-content: space-between;
+        padding: 3.125rem 0;
+        @media (max-width: 46.25rem) {
+          //740px
+          justify-content: center;
+        }
+
+        .userprofile-button-submit {
+          width: 11.625rem;
+
+          button {
+            margin: 0;
+            padding: 0.75rem 0rem;
+          }
+        }
+      }
+    }
+    .userprofile-inputs.driver-additional-container {
+      gap: 2rem;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 3.125rem;
+      margin-bottom: 3.125rem;
+      .driver-additional-info {
+        display: flex;
+        gap: 3.125rem;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        @media (max-width: 46.125rem) {
+          //738px
+          flex-direction: column;
+          justify-content: center;
+          gap: 3.125rem;
+        }
+      }
+      div {
+        width: 100%;
+      }
+    }
+  }
+
+  .userprofile-delete-account-container {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+
+    img {
+      margin-left: 0.3125rem;
+      margin-right: 0.8125rem;
+    }
+
+    span {
+      font-size: $font-size-base;
+      font-weight: $font-weight-500;
+    }
+  }
+}

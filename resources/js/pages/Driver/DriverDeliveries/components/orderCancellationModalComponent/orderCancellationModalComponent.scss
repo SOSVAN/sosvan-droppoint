@@ -1,0 +1,41 @@
+@import '../../../../../../sass/variables';
+
+.cancel-confirmation-modal {
+  padding: 0rem 1.875rem 1.875rem 1.875rem;
+  display: flex;
+  flex-direction: column;
+  gap: 50px;
+  @media (max-width: 37.5rem) {
+    //600px
+    padding: 0rem 1rem 1rem 1rem;
+  }
+
+  .cancel-confirmation-modal.cancelled {
+    padding: 1.25rem 3.75rem 1.25rem 3.75rem;
+  }
+
+  .cancel-question-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 1rem;
+
+    p {
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: $font-size-16;
+      font-weight: $font-weight-500;
+    }
+  }
+  .cancel-confirmation-buttons {
+    display: flex;
+    gap: 1.25rem;
+    flex-direction: row;
+    flex-wrap: nowrap;
+
+    button {
+      padding: 0.75rem 0rem;
+    }
+  }
+}

@@ -1,0 +1,87 @@
+@import '../../../../../../sass/variables';
+
+.driver-action-input-container {
+  padding: 3.125rem 1.875rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: $font-family-barlow;
+  @media (max-width: 47.938rem) {
+    padding: 1.25rem 1.25rem;
+  }
+
+  .driver-action-input-group {
+    max-width: 25rem;
+    width: 100%;
+    margin: auto;
+
+    p {
+      font-size: $font-size-15;
+      margin-bottom: 0.75rem;
+    }
+
+    .form-input {
+      width: inherit;
+      margin-bottom: 1.875rem;
+    }
+  }
+  .button-container {
+    display: flex;
+    justify-content: center;
+    button {
+      width: 13.4375rem;
+      margin: 0 auto;
+      padding: 0.75rem 0rem;
+      font-weight: $font-weight-500;
+      .button-text {
+        text-transform: capitalize;
+        margin: 0;
+      }
+    }
+  }
+  .success-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    .success-container-text {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+
+      img {
+        width: 50px;
+      }
+      .success-text {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        .first-p {
+          color: #271013;
+          text-align: center;
+          font-family: Barlow;
+          font-size: 16px;
+          font-style: normal;
+          font-weight: 500;
+          line-height: normal;
+        }
+        .second-p {
+          color: #271013;
+          text-align: center;
+          font-family: Barlow;
+          font-size: 15px;
+          font-style: normal;
+          font-weight: 400;
+          line-height: normal;
+        }
+      }
+    }
+    .success-container-button {
+      .typeSubmitButton {
+        padding: 12px 0px;
+      }
+    }
+  }
+}

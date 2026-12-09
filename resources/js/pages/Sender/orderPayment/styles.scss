@@ -1,0 +1,23 @@
+.main-payment-wrapper {
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  max-width: 63.125rem;
+  width: 100%;
+  padding-left: 0.625rem;
+  margin-top: 3.125rem;
+  .bonus-card {
+    margin: 0;
+    margin-bottom: 2.5rem;
+  }
+}
+
+@media only screen and (max-width: 60.625rem) {
+  //970px
+  .main-payment-wrapper {
+    display: flex;
+    justify-content: center;
+    padding: 0px 1.25rem;
+  }
+}

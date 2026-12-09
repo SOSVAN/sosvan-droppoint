@@ -1,0 +1,49 @@
+@import '../../../sass/variables';
+
+.radio-input-wrapper {
+  position: relative;
+  display: flex;
+  width: 100%;
+  align-items: center;
+  img {
+    margin-left: 0.438rem;
+  }
+  .radio-input-label {
+    margin-left: 0.563rem;
+    font-size: $font-size-15;
+    font-family: $font-family-barlow;
+    font-weight: $font-weight-400;
+    line-height: $line-height-18;
+  }
+  .image-right {
+    position: absolute;
+    right: 0;
+  }
+}
+
+input[type='radio'] {
+  width: 1.438rem;
+  height: 1.438rem;
+  display: grid;
+  place-content: center;
+  appearance: none;
+  background-color: #fff;
+  margin: 0;
+  border: 1px solid $light-gray;
+  border-radius: 50%;
+  transform: translateY(-0.075em);
+}
+
+input[type='radio']::before {
+  content: '';
+  width: 0.813rem;
+  height: 0.813rem;
+  border-radius: 50%;
+  transform: scale(0);
+  transition: 120ms transform ease-in-out;
+  box-shadow: inset 1em 1em $blue-dark;
+}
+
+input[type='radio']:checked::before {
+  transform: scale(1);
+}

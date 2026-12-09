@@ -1,0 +1,20 @@
+@import '../../../../../../sass/variables';
+
+.confirmation-modal-message {
+  padding: 0rem 1.875rem 1.875rem 1.875rem;
+
+  div {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: wrap;
+    align-content: center;
+    gap: 1rem;
+
+    p {
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: $font-size-16;
+      font-weight: $font-weight-500;
+    }
+  }
+}

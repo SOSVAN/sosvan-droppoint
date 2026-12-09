@@ -1,0 +1,60 @@
+@import '../../../../../../../../../../sass/variables';
+
+.drop-point-action-answer-drivers-parcels-container {
+  padding-top: 2rem;
+  max-width: 11.1875rem;
+  width: 100%;
+  margin: auto;
+
+  .drop-point-action-answer-drivers-parcel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    max-height: 10.625rem;
+    height: auto;
+    overflow-y: auto;
+
+    /* Scrollbar styles */
+    &::-webkit-scrollbar {
+      width: 0.3125rem;
+    }
+
+    &::-webkit-scrollbar-thumb {
+      background-color: rgba($blue-dark, 0.5);
+      border-radius: 0.625rem;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: rgba($blue-dark, 0.1);
+    }
+
+    .drop-point-action-answer-drivers-parcel-looped {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      input {
+        width: 1.25rem;
+        height: 1.25rem;
+        display: flex;
+        justify-content: center;
+      }
+
+      img {
+        width: 1.875rem;
+        height: auto;
+        margin-right: 0.5rem;
+        margin-left: 0.5rem;
+      }
+
+      p {
+        font-weight: $font-weight-400;
+      }
+    }
+  }
+
+  .typeSubmitButton {
+    margin: 0;
+  }
+}

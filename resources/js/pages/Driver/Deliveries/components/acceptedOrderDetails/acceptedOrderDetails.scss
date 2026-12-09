@@ -1,0 +1,133 @@
+@import '../../../../../../sass/variables';
+
+.accepted-modal-body-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1.25rem;
+
+  p {
+    color: $grey-dark;
+    font-family: $font-family-barlow;
+    font-size: 1rem;
+    font-weight: $font-weight-500;
+    line-height: normal;
+  }
+}
+
+.modal-accepted-delivery-content {
+  width: 100%;
+  border-bottom: 0.063rem solid $grey-border-color;
+  border-top: 0.063rem solid $grey-border-color;
+  padding: 1.25rem 0rem 1.25rem 0rem;
+
+  div {
+    display: flex;
+
+    .content-title {
+      flex: 2;
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: 0.938rem;
+      font-weight: $font-weight-500;
+    }
+    .content {
+      flex: 3;
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: 0.938rem;
+      font-weight: $font-weight-400;
+      margin-bottom: 1.25rem !important;
+      
+      .weight-warning {
+        color: #e74c3c;
+        font-weight: $font-weight-600;
+      }
+    }
+
+    .transport-info-value {
+      color: #c4262d;
+      font-weight: $font-weight-600;
+    }
+  }
+  div:last-child .content {
+    flex: 3;
+    color: $grey-dark;
+    font-family: $font-family-barlow;
+    font-size: 0.938rem;
+    font-weight: $font-weight-400;
+    margin-bottom: 0rem;
+  }
+  .aditional-info-container {
+    border-top: 0.063rem solid $blue-dark;
+    border-bottom: 0.063rem solid $blue-dark;
+    align-items: center;
+    .aditional-title {
+      flex: 1;
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: 0.938rem;
+      font-weight: $font-weight-500;
+    }
+    .aditional-text {
+      flex: 1;
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: 0.938rem;
+      font-weight: $font-weight-400;
+    }
+    .aditional-image {
+      flex: 0.5;
+    }
+  }
+  .warning-container {
+    padding-top: 1.25rem;
+    display: flex;
+    gap: 0.5rem;
+
+    span {
+      padding-top: 0.125rem;
+
+      img {
+        width: 1.063rem;
+        height: 1.063rem;
+      }
+    }
+
+    p {
+      color: $grey-dark;
+      font-family: $font-family-barlow;
+      font-size: 0.938rem;
+      font-weight: $font-weight-400;
+      line-height: 150%;
+      max-width: 23.625rem;
+    }
+  }
+}
+.shipment-code-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+
+  .shipment-code-title {
+    margin-top: 1.25rem;
+    color: $grey-dark;
+    font-family: $font-family-barlow;
+    font-size: 0.938rem;
+    font-weight: $font-weight-500;
+  }
+  .shipmen-code {
+    text-align: center;
+    padding: 1.125rem 0rem 1.125rem 0rem !important;
+    background-color: $light-blue;
+    border-radius: 0.375rem;
+    color: $grey-dark;
+
+    font-family: $font-family-barlow;
+    font-size: 0.938rem;
+    text-transform: uppercase;
+    font-weight: $font-weight-500;
+    line-height: normal;
+  }
+}

@@ -1,0 +1,24 @@
+@import '../../../../sass/variables';
+
+.main-container {
+  margin: 0 auto;
+  .order-information-card-wrapper {
+    padding: 0px 1.25rem;
+    .order-information-card {
+      margin-top: 3.125rem;
+    }
+    .bottom-buttons-wrapper {
+      height: 5.313rem;
+      align-items: flex-end;
+      display: flex;
+      justify-content: flex-end;
+      gap: 1.063rem;
+    }
+  }
+}
+
+.border-divider {
+  width: 100%;
+  border: 1px solid $light-gray;
+  margin-top: 3.125rem;
+}

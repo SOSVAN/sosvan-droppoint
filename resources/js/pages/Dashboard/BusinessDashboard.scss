@@ -1,0 +1,276 @@
+@import '../../../sass/variables';
+
+.business-dashboard-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.dashboard-header {
+  background: $white;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.welcome-section h1 {
+  font-size: $font-size-24;
+  font-weight: $font-weight-600;
+  color: $dark;
+  margin: 0 0 0.5rem 0;
+}
+
+.notifications-section {
+  display: flex;
+  align-items: center;
+}
+
+.notification-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+  font-size: $font-size-16;
+  font-weight: $font-weight-500;
+  color: $dark;
+}
+
+.toggle-input {
+  position: relative;
+  width: 50px;
+  height: 24px;
+  appearance: none;
+  background: #ccc;
+  border-radius: 12px;
+  outline: none;
+  transition: background 0.3s;
+  cursor: pointer;
+  
+  &:checked {
+    background: $red;
+  }
+  
+  &:before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: white;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+  
+  &:checked:before {
+    transform: translateX(26px);
+  }
+}
+
+.toggle-text {
+  user-select: none;
+}
+
+.business-name {
+  font-size: $font-size-18;
+  color: $grey-dark;
+  margin: 0 0 1rem 0;
+}
+
+.verification-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: $font-size-14;
+  font-weight: $font-weight-600;
+  color: $green;
+}
+
+.logout-btn {
+  background: $red;
+  border: none;
+  color: $white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.25rem;
+  font-weight: $font-weight-600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.logout-btn:hover {
+  background: darken($red, 10%);
+}
+
+.dashboard-content {
+  background: $white;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.action-buttons {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  background: $white;
+  border-radius: 0.5rem;
+  padding: 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.action-btn {
+  font-size: $font-size-16;
+  font-weight: $font-weight-600;
+  border-radius: 0.5rem;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+}
+
+.create-btn {
+  background: $red;
+  color: $white;
+  border: 2px solid $red;
+  
+  &:hover {
+    background: darken($red, 10%);
+    border-color: darken($red, 10%);
+  }
+}
+
+.orders-btn {
+  background: $white;
+  color: $red;
+  border: 2px solid $red;
+  
+  &:hover {
+    background: $red;
+    color: $white;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.stat-card {
+  background: $grey-lighter;
+  border-radius: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1px solid $grey-border-color;
+  transition: all 0.3s ease;
+  
+  &.clickable {
+    cursor: pointer;
+    
+    &:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      background: $white;
+      border-color: $red;
+    }
+  }
+}
+
+.stat-icon {
+  width: 3rem;
+  height: 3rem;
+  background: $red;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $white;
+  margin: 0 auto 1rem auto;
+}
+
+.stat-number {
+  font-size: $font-size-22;
+  font-weight: $font-weight-700;
+  color: $dark;
+  margin: 0 0 0.5rem 0;
+}
+
+.stat-label {
+  font-size: $font-size-14;
+  color: $grey-dark;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .business-dashboard-container {
+    padding: 1rem 0.5rem;
+  }
+  
+  .dashboard-header {
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+  
+  .header-content {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .welcome-section h1 {
+    font-size: 1.5rem;
+  }
+  
+  .action-buttons {
+    flex-direction: column;
+    align-items: center;
+    padding: 1rem;
+    gap: 1rem;
+    
+    .action-btn {
+      width: 100%;
+      max-width: none;
+    }
+  }
+  
+  .dashboard-content {
+    padding: 1rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .stat-card {
+    padding: 1rem;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .stat-label {
+    font-size: 0.875rem;
+  }
+}
