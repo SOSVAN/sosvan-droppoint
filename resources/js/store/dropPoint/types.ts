@@ -10,11 +10,11 @@ export interface DroppointsData {
     latitude: string;
     longitude: string;
   },
-  work_hours?: {
-    mondayFriday: string;
-    saturday: string;
-    sunday: string;
-  },
+  // monday…sunday + lunch (naujas formatas) arba mondayFriday / saturday / sunday (senas)
+  work_hours?: Record<string, any> | null;
+  city_name?: string | null;
+  accepted_shipment_types?: string[];
+  photo?: string | null;
   user_name: string;
   user_phone: string;
 }
@@ -27,11 +27,11 @@ export interface DroppointsDropdownData {
     latitude: string;
     longitude: string;
   },
-  work_hours?: {
-    mondayFriday: string;
-    saturday: string;
-    sunday: string;
-  },
+  // monday…sunday + lunch (naujas formatas) arba mondayFriday / saturday / sunday (senas)
+  work_hours?: Record<string, any> | null;
+  city_name?: string | null;
+  accepted_shipment_types?: string[];
+  photo?: string | null;
   user_name: string;
   user_phone: string;
   city: number;

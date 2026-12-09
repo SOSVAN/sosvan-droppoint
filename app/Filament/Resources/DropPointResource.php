@@ -4,6 +4,7 @@ namespace App\Filament\Resources;
 
 use App\Filament\Resources\DropPointResource\Pages;
 use App\Models\DropPoint;
+use App\Support\DropPointWorkHours;
 use Filament\Forms;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -104,106 +105,79 @@ class DropPointResource extends Resource
                             ]),
                     ]),
                 Forms\Components\Section::make('Darbo valandos')
+                    ->description('Kiekvienai savaitės dienai nustatomas atskiras darbo laikas.')
                     ->schema([
-                        Forms\Components\Grid::make(2)
+                        ...array_map(
+                            static fn (string $day): Forms\Components\Grid => Forms\Components\Grid::make(4)
+                                ->schema([
+                                    Forms\Components\Placeholder::make("{$day}Label")
+                                        ->label('')
+                                        ->content(DropPointWorkHours::DAY_NAMES[$day]),
+                                    Forms\Components\TimePicker::make("work_hours.{$day}.from")
+                                        ->label('Nuo')
+                                        ->seconds(false)
+                                        ->displayFormat('H:i')
+                                        ->disabled(fn ($get) => $get("work_hours.{$day}.closed"))
+                                        ->dehydrated(),
+                                    Forms\Components\TimePicker::make("work_hours.{$day}.to")
+                                        ->label('Iki')
+                                        ->seconds(false)
+                                        ->displayFormat('H:i')
+                                        ->disabled(fn ($get) => $get("work_hours.{$day}.closed"))
+                                        ->dehydrated(),
+                                    Forms\Components\Toggle::make("work_hours.{$day}.closed")
+                                        ->label('Nedirba')
+                                        ->inline(false)
+                                        ->live()
+                                        ->default($day === 'sunday'),
+                                ]),
+                            DropPointWorkHours::DAYS,
+                        ),
+                        Forms\Components\Grid::make(4)
                             ->schema([
-                                // Pirmadienis - Penktadienis
-                                Forms\Components\Group::make()
-                                    ->schema([
-                                        Forms\Components\Placeholder::make('mondayFridayLabel')
-                                            ->label('')
-                                            ->content('Pirmadienis - Penktadienis'),
-                                        Forms\Components\Grid::make(3)
-                                            ->schema([
-                                                Forms\Components\TimePicker::make('work_hours.mondayFriday.from')
-                                                    ->label('Nuo')
-                                                    ->seconds(false)
-                                                    ->displayFormat('H:i')
-                                                    ->default('09:00')
-                                                    ->disabled(fn ($get) => $get('work_hours.mondayFriday.closed'))
-                                                    ->dehydrated(),
-                                                Forms\Components\TimePicker::make('work_hours.mondayFriday.to')
-                                                    ->label('Iki')
-                                                    ->seconds(false)
-                                                    ->displayFormat('H:i')
-                                                    ->default('18:00')
-                                                    ->disabled(fn ($get) => $get('work_hours.mondayFriday.closed'))
-                                                    ->dehydrated(),
-                                                Forms\Components\Toggle::make('work_hours.mondayFriday.closed')
-                                                    ->label('Nedirba')
-                                                    ->inline(false)
-                                                    ->live()
-                                                    ->default(false),
-                                            ]),
-                                    ])
-                                    ->columnSpan(1),
-                                
-                                // Šeštadienis
-                                Forms\Components\Group::make()
-                                    ->schema([
-                                        Forms\Components\Placeholder::make('saturdayLabel')
-                                            ->label('')
-                                            ->content('Šeštadienis'),
-                                        Forms\Components\Grid::make(3)
-                                            ->schema([
-                                                Forms\Components\TimePicker::make('work_hours.saturday.from')
-                                                    ->label('Nuo')
-                                                    ->seconds(false)
-                                                    ->displayFormat('H:i')
-                                                    ->default('10:00')
-                                                    ->disabled(fn ($get) => $get('work_hours.saturday.closed'))
-                                                    ->dehydrated(),
-                                                Forms\Components\TimePicker::make('work_hours.saturday.to')
-                                                    ->label('Iki')
-                                                    ->seconds(false)
-                                                    ->displayFormat('H:i')
-                                                    ->default('16:00')
-                                                    ->disabled(fn ($get) => $get('work_hours.saturday.closed'))
-                                                    ->dehydrated(),
-                                                Forms\Components\Toggle::make('work_hours.saturday.closed')
-                                                    ->label('Nedirba')
-                                                    ->inline(false)
-                                                    ->live()
-                                                    ->default(false),
-                                            ]),
-                                    ])
-                                    ->columnSpan(1),
-                            ]),
-                        Forms\Components\Grid::make(1)
-                            ->schema([
-                                // Sekmadienis
-                                Forms\Components\Group::make()
-                                    ->schema([
-                                        Forms\Components\Placeholder::make('sundayLabel')
-                                            ->label('')
-                                            ->content('Sekmadienis'),
-                                        Forms\Components\Grid::make(3)
-                                            ->schema([
-                                                Forms\Components\TimePicker::make('work_hours.sunday.from')
-                                                    ->label('Nuo')
-                                                    ->seconds(false)
-                                                    ->displayFormat('H:i')
-                                                    ->default('10:00')
-                                                    ->disabled(fn ($get) => $get('work_hours.sunday.closed'))
-                                                    ->dehydrated(),
-                                                Forms\Components\TimePicker::make('work_hours.sunday.to')
-                                                    ->label('Iki')
-                                                    ->seconds(false)
-                                                    ->displayFormat('H:i')
-                                                    ->default('16:00')
-                                                    ->disabled(fn ($get) => $get('work_hours.sunday.closed'))
-                                                    ->dehydrated(),
-                                                Forms\Components\Toggle::make('work_hours.sunday.closed')
-                                                    ->label('Nedirba')
-                                                    ->inline(false)
-                                                    ->live()
-                                                    ->default(true),
-                                            ]),
-                                    ]),
+                                Forms\Components\Placeholder::make('lunchLabel')
+                                    ->label('')
+                                    ->content('Pietų pertrauka'),
+                                Forms\Components\TimePicker::make('work_hours.lunch.from')
+                                    ->label('Nuo')
+                                    ->seconds(false)
+                                    ->displayFormat('H:i')
+                                    ->disabled(fn ($get) => $get('work_hours.lunch.closed'))
+                                    ->dehydrated(),
+                                Forms\Components\TimePicker::make('work_hours.lunch.to')
+                                    ->label('Iki')
+                                    ->seconds(false)
+                                    ->displayFormat('H:i')
+                                    ->disabled(fn ($get) => $get('work_hours.lunch.closed'))
+                                    ->dehydrated(),
+                                Forms\Components\Toggle::make('work_hours.lunch.closed')
+                                    ->label('Pertraukos nėra')
+                                    ->inline(false)
+                                    ->live()
+                                    ->default(true),
                             ]),
                     ])
                     ->collapsible()
                     ->collapsed(),
+                Forms\Components\Section::make('Žemėlapio kortelė')
+                    ->description('Tai, ką klientas mato paspaudęs punktą žemėlapyje.')
+                    ->schema([
+                        Forms\Components\CheckboxList::make('accepted_shipment_types')
+                            ->label('Siuntų priėmimas')
+                            ->options([
+                                DropPoint::SHIPMENT_STANDARD => 'Siuntos',
+                                DropPoint::SHIPMENT_NON_STANDARD => 'Nestandartinės siuntos',
+                            ])
+                            ->default([DropPoint::SHIPMENT_STANDARD])
+                            ->columns(2),
+                        Forms\Components\FileUpload::make('photo')
+                            ->label('Punkto nuotrauka')
+                            ->image()
+                            ->disk('public')
+                            ->directory('drop_point/admin')
+                            ->maxSize(5120),
+                    ])
+                    ->collapsible(),
                 Forms\Components\Toggle::make('is_active')
                     ->required()
                     ->label('Aktyvus'),
@@ -273,22 +247,9 @@ class DropPointResource extends Resource
                     }),
                 Tables\Columns\TextColumn::make('work_hours')
                     ->label('Darbo valandos')
-                    ->formatStateUsing(function ($state) {
-                        if (is_array($state)) {
-                            $hours = [];
-                            if (isset($state['mondayFriday'])) {
-                                $hours[] = "P-P: {$state['mondayFriday']}";
-                            }
-                            if (isset($state['saturday'])) {
-                                $hours[] = "Š: {$state['saturday']}";
-                            }
-                            if (isset($state['sunday'])) {
-                                $hours[] = "S: {$state['sunday']}";
-                            }
-                            return implode(' | ', $hours);
-                        }
-                        return 'Nenurodyta';
-                    })
+                    ->state(fn (DropPoint $record): string => $record->work_hours
+                        ? implode(' | ', DropPointWorkHours::lines($record->work_hours))
+                        : 'Nenurodyta')
                     ->toggleable(isToggledHiddenByDefault: true),
                 Tables\Columns\IconColumn::make('is_active')
                     ->boolean()

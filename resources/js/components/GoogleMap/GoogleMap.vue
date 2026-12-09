@@ -75,6 +75,9 @@ export default defineComponent({
         address: dropPoint.name,
         work_hours: dropPoint.work_hours,
         phone: dropPoint.user_phone,
+        city_name: dropPoint.city_name,
+        accepted_shipment_types: dropPoint.accepted_shipment_types,
+        photo: dropPoint.photo,
       }));
     });
 

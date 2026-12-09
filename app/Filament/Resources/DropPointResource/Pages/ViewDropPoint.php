@@ -73,12 +73,10 @@ class ViewDropPoint extends ViewRecord
                     ->schema([
                         Grid::make(1)
                             ->schema([
-                                TextEntry::make('work_hours.mondayFriday')
-                                    ->label('Pirmadienis - Penktadienis'),
-                                TextEntry::make('work_hours.saturday')
-                                    ->label('Šeštadienis'),
-                                TextEntry::make('work_hours.sunday')
-                                    ->label('Sekmadienis'),
+                                TextEntry::make('work_hours_summary')
+                                    ->label('')
+                                    ->state(fn ($record) => \App\Support\DropPointWorkHours::lines($record->work_hours))
+                                    ->listWithLineBreaks(),
                             ])
                             ->visible(fn ($record) => !empty($record->work_hours)),
                     ])

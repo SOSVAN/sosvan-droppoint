@@ -21,9 +21,10 @@ Gautas naujas užsakymas NR: <strong>{{ $order_code }}</strong>
 <br>**Tel.Nr:** {{ $pickupInfo['dropPoint']->user->phone ?? 'Nenurodyta' }}
 @if(isset($pickupInfo['dropPoint']->work_hours) && is_array($pickupInfo['dropPoint']->work_hours))
 <br>**Darbo laikas:**<br>
-I-V: {{ $pickupInfo['dropPoint']->work_hours['mondayFriday'] ?? 'Nenurodyta' }}<br>
-VI: {{ $pickupInfo['dropPoint']->work_hours['saturday'] ?? 'Nenurodyta' }}<br>
-VII: {{ $pickupInfo['dropPoint']->work_hours['sunday'] ?? 'Nenurodyta' }}
+@foreach(\App\Support\DropPointWorkHours::lines($pickupInfo['dropPoint']->work_hours) as $workHoursLine)
+{{ $workHoursLine }}@if(! $loop->last)<br>@endif
+
+@endforeach
 @endif
 @endif
 @endif
@@ -45,9 +46,10 @@ VII: {{ $pickupInfo['dropPoint']->work_hours['sunday'] ?? 'Nenurodyta' }}
 <br>**Tel.Nr:** {{ $deliveryInfo['dropPoint']->user->phone ?? 'Nenurodyta' }}
 @if(isset($deliveryInfo['dropPoint']->work_hours) && is_array($deliveryInfo['dropPoint']->work_hours))
 <br>**Darbo laikas:**<br>
-I-V: {{ $deliveryInfo['dropPoint']->work_hours['mondayFriday'] ?? 'Nenurodyta' }}<br>
-VI: {{ $deliveryInfo['dropPoint']->work_hours['saturday'] ?? 'Nenurodyta' }}<br>
-VII: {{ $deliveryInfo['dropPoint']->work_hours['sunday'] ?? 'Nenurodyta' }}
+@foreach(\App\Support\DropPointWorkHours::lines($deliveryInfo['dropPoint']->work_hours) as $workHoursLine)
+{{ $workHoursLine }}@if(! $loop->last)<br>@endif
+
+@endforeach
 @endif
 @endif
 @endif

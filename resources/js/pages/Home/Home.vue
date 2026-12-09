@@ -35,10 +35,19 @@
         
         <div class="map-container">
           <div id="drop-points-map" class="google-map"></div>
+          <transition name="dp-map-card">
+            <div v-if="selectedPoint" class="map-point-card" data-map-point-card>
+              <DropPointCard :point="selectedPoint" :closable="true" @close="closePointCard" />
+            </div>
+          </transition>
         </div>
       </div>
-        <img src="/images/home_lp.png" alt="Kainos 2" class="price-image" />
-        <img src="/images/home_lp2.png" alt="Kainos 1" class="price-image" />
+        <img
+          src="/images/home_sosvan_prices.png"
+          alt="Siųskime siuntas per SOSVAN siuntų punktus: Vilnius – Kaunas – Klaipėda, nuo 3.50 € (0–1 kg) iki 20.50 € (30–40 kg)"
+          class="price-image price-image--banner"
+          data-price-banner
+        />
         <div class="price-image-container">
           <img src="/images/price_3.png" alt="Kainos 3" class="price-image" />
           <button class="chat-button" @click="openChat">
@@ -198,19 +207,21 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref, onMounted, computed } from 'vue';
+import { defineComponent, ref, onMounted, computed, watch } from 'vue';
 import { useStore } from 'vuex';
 import { useRouter } from 'vue-router';
 import data from './data';
 import faqService, { FaqItem, FaqTranslations } from '../../services/faqService';
 import apiService from '../../services/apiService';
 import ChatModal from '../../components/ChatModal.vue';
+import DropPointCard from '../../components/DropPointCard/DropPointCard.vue';
 import './styles.scss';
 
 export default defineComponent({
   name: 'HomePage',
   components: {
-    ChatModal
+    ChatModal,
+    DropPointCard,
   },
   setup() {
     const store = useStore();
@@ -222,6 +233,11 @@ export default defineComponent({
     const map = ref<any>(null);
     const dropPoints = ref<any[]>([]);
     const isLoadingMap = ref(false);
+    const selectedPoint = ref<any>(null);
+
+    const closePointCard = () => {
+      selectedPoint.value = null;
+    };
     
     // Modal state
     const showModal = ref(false);
@@ -328,11 +344,12 @@ export default defineComponent({
         gestureHandling: 'greedy',
         clickableIcons: false,
         zoomControl: true,
-        fullscreenControl: !isMobileDevice,
+        fullscreenControl: false,
         streetViewControl: false,
         mapTypeControl: false,
         zoomControlOptions: {
-          position: googleMaps.maps.ControlPosition.RIGHT_BOTTOM,
+          // kairėje – kad neužliptų ant siuntų punkto kortelės
+          position: googleMaps.maps.ControlPosition.LEFT_BOTTOM,
         },
         styles: [
           { elementType: "geometry", stylers: [{ color: "#2d3436" }] },
@@ -363,17 +380,38 @@ export default defineComponent({
 
       // Pridėti drop points marker'ius
       const markerSize = isMobileDevice ? 68 : 40;
-      const markerAnchor = new googleMaps.maps.Point(markerSize / 2, markerSize - 4);
-      let activeInfoWindow: any = null;
+      const markerIcon = (size: number) => ({
+        url: '/icons/sosvan-marker.svg',
+        scaledSize: new googleMaps.maps.Size(size, size),
+        anchor: new googleMaps.maps.Point(size / 2, size - 4),
+      });
+      let activeMarker: any = null;
+
+      const resetActiveMarker = () => {
+        if (activeMarker) {
+          activeMarker.setIcon(markerIcon(markerSize));
+          activeMarker.setZIndex(1);
+          activeMarker = null;
+        }
+      };
 
       map.value.addListener('click', () => {
-        if (activeInfoWindow) {
-          activeInfoWindow.close();
-          activeInfoWindow = null;
+        resetActiveMarker();
+        selectedPoint.value = null;
+      });
+
+      watch(selectedPoint, (point) => {
+        if (!point) {
+          resetActiveMarker();
         }
       });
 
       dropPoints.value.forEach((point) => {
+        // LP Express paštomatai žemėlapyje neberodomi
+        if (point.type === 'udrop') {
+          return;
+        }
+
         if (point.coordinates && point.coordinates.latitude && point.coordinates.longitude) {
           const marker = new googleMaps.maps.Marker({
             position: {
@@ -382,35 +420,27 @@ export default defineComponent({
             },
             map: map.value,
             title: point.address,
-            icon: {
-              url: point.type === 'udrop' ? '/icons/ltpastas.svg' : '/icons/sosvan-marker.svg',
-              scaledSize: new googleMaps.maps.Size(markerSize, markerSize),
-              anchor: markerAnchor
-            }
-          });
-
-          const infoWindow = new googleMaps.maps.InfoWindow({
-            maxWidth: isMobileDevice ? 240 : 260,
-            content: `
-              <div style="padding: 12px 16px; max-width: ${isMobileDevice ? 200 : 240}px; text-align: left; font-family: 'Barlow', Arial, sans-serif;">
-                <h3 style="margin: 0; color: #dc3545; font-size: 16px; font-weight: 700; line-height: 1.3;">${point.address}</h3>
-                <p style="margin: 8px 0 0 0; color: #475569; font-size: 14px; font-weight: 600;">${point.type === 'udrop' ? 'LP EXPRESS' : 'Drop Point'}</p>
-                <p style="margin: 8px 0 0 0; color: #64748b; font-size: 13px;">
-                  <a href="tel:+37069432000" style="color: inherit; text-decoration: none;">(+37069432000)</a>
-                </p>
-              </div>
-            `
+            icon: markerIcon(markerSize),
+            zIndex: 1,
           });
 
           marker.addListener('click', () => {
-            if (activeInfoWindow) {
-              activeInfoWindow.close();
+            resetActiveMarker();
+            activeMarker = marker;
+            marker.setIcon(markerIcon(Math.round(markerSize * 1.35)));
+            marker.setZIndex(10);
+            selectedPoint.value = point;
+
+            if ((map.value.getZoom() || 0) < 12) {
+              map.value.setZoom(13);
             }
-            infoWindow.open(map.value, marker);
-            activeInfoWindow = infoWindow;
+            map.value.panTo(marker.getPosition() as any);
             if (isMobileDevice) {
-              map.value.panTo(marker.getPosition() as any);
-              map.value.panBy(0, -markerSize);
+              // kortelė atsidaro apačioje – žymeklį pakeliame aukščiau
+              map.value.panBy(0, 150);
+            } else {
+              // kortelė dešinėje – žymeklį paliekame kairėje žemėlapio pusėje
+              map.value.panBy(170, 0);
             }
           });
         }
@@ -532,7 +562,9 @@ export default defineComponent({
       missionLocale,
       map,
       dropPoints,
-      isLoadingMap
+      isLoadingMap,
+      selectedPoint,
+      closePointCard,
     };
   },
   data() {

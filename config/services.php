@@ -31,4 +31,10 @@ return [
         'region' => env('AWS_DEFAULT_REGION', 'us-east-1'),
     ],
 
+    'lp_express' => [
+        // LP Express paštomatai viešai neberodomi (žemėlapyje ir užsakymo formose).
+        // Norint vėl įjungti: LP_EXPRESS_VISIBLE=true
+        'visible' => env('LP_EXPRESS_VISIBLE', false),
+    ],
+
 ];

@@ -32,9 +32,10 @@ Prašome atlikti nurodytus veiksmus:
 
 @if($pickupInfo && is_array($pickupInfo->work_hours) && !empty($pickupInfo->work_hours))
 Darbo laikas:<br>
-I-V: <strong>{{ $pickupInfo->work_hours['mondayFriday'] ?? 'Nenurodyta' }}</strong><br>
-VI: <strong>{{ $pickupInfo->work_hours['saturday'] ?? 'Nenurodyta' }}</strong><br>
-VII: <strong>{{ $pickupInfo->work_hours['sunday'] ?? 'Nenurodyta' }}</strong>
+@foreach(\App\Support\DropPointWorkHours::lines($pickupInfo->work_hours) as $workHoursLine)
+<strong>{{ $workHoursLine }}</strong>@if(! $loop->last)<br>@endif
+
+@endforeach
 @endif
 
 Projektas ŽMOGUS ŽNOGUI VISADA PAGELBĖS su vežėjų bendruomenė Sosvan dėkoja Jums už tai kad dalinatės pervežimais su mumis.

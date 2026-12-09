@@ -2,55 +2,21 @@
   <ModalComponent
     v-if="isModalShowing"
     @close="$emit('closeModal')"
-    :modalWidth="'20rem'"
-    :modalHeight="'24.25rem'"
+    :modalWidth="'26rem'"
+    :modalHeight="'auto'"
     :modal-title-wihout-border="true"
+    additionalClass="drop-point-map-modal"
   >
-    <template v-slot:header>
-      <h3 class="title">{{ objectData[arrIndex]?.title }}</h3>
-    </template>
     <template v-slot:body>
-      <div class="modal-body-wrapper">
-        <div class="icon-text-wrapper">
-          <img src="/icons/location-icon.svg" alt="clock" />
-          <p class="main-paragraph">{{ $t('address') }}:</p>
-        </div>
-        <p class="paragraph address">{{ objectData[arrIndex]?.address }}</p>
-        <div class="icon-text-wrapper">
-          <img src="/icons/clock-icon.svg" alt="clock" />
-          <p class="main-paragraph">{{ $t('work_hours') }}:</p>
-        </div>
-        <div class="work-hours-container">
-          <div class="work-hours-wrapper">
-            <p class="main-paragraph">I-V</p>
-            <p class="paragraph">{{ getWorkHours('mondayFriday') }}</p>
+      <DropPointCard v-if="currentPoint" :point="currentPoint" :show-phone="true">
+        <template #actions>
+          <div class="button-wrapper">
+            <ButtonComponent v-on:click="handleChooseLocation" class="confirm-button">
+              <template #btnContent>{{ $t('select1') }}</template>
+            </ButtonComponent>
           </div>
-          <div class="work-hours-wrapper">
-            <p class="main-paragraph">VI</p>
-            <p class="paragraph">{{ getWorkHours('saturday') }}</p>
-          </div>
-          <div class="work-hours-wrapper">
-            <p class="main-paragraph">VII</p>
-            <p class="paragraph">{{ getWorkHours('sunday') }}</p>
-          </div>
-        </div>
-        <div class="contact-info">
-          <img src="/icons/phone-icon.svg" alt="clock" />
-          <div class="contact-wrapper">
-            <p class="main-paragraph">{{ $t('tel_nr_short') }}:</p>
-            <p class="paragraph">
-              {{ objectData[arrIndex]?.phone }}
-            </p>
-          </div>
-        </div>
-      </div>
-    </template>
-    <template v-slot:button>
-      <div class="button-wrapper">
-        <ButtonComponent v-on:click="handleChooseLocation" class="confirm-button">
-          <template #btnContent>{{ $t('select1') }}</template>
-        </ButtonComponent>
-      </div>
+        </template>
+      </DropPointCard>
     </template>
   </ModalComponent>
 </template>
@@ -59,6 +25,7 @@
 import { defineComponent } from 'vue';
 import ModalComponent from '../../../modal/Modal.vue';
 import ButtonComponent from '../../../button/ButtonComponent.vue';
+import DropPointCard from '../../../DropPointCard/DropPointCard.vue';
 import ObjectData from './types';
 import './styles.scss';
 export default defineComponent({
@@ -66,6 +33,7 @@ export default defineComponent({
   components: {
     ModalComponent,
     ButtonComponent,
+    DropPointCard,
   },
   props: {
     isModalShowing: {
@@ -79,8 +47,23 @@ export default defineComponent({
     },
   },
   emits: ['closeModal', 'selectDropPoint'],
-  data() {
-    return {};
+  computed: {
+    currentPoint() {
+      const point = this.objectData?.[this.arrIndex];
+      if (!point) {
+        return null;
+      }
+      return {
+        id: point.id,
+        address: point.address,
+        city_name: point.city_name,
+        user_name: point.title,
+        user_phone: point.phone,
+        work_hours: point.work_hours,
+        accepted_shipment_types: point.accepted_shipment_types,
+        photo: point.photo,
+      };
+    },
   },
   methods: {
     handleChooseLocation() {

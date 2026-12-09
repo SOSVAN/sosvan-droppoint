@@ -218,6 +218,9 @@ export const actions: ActionTree<DropPointState, RootState> = {
             work_hours: item.work_hours,
             user_name: item.user_name,
             user_phone: item.user_phone,
+            city_name: item.city_name,
+            accepted_shipment_types: item.accepted_shipment_types,
+            photo: item.photo,
             city: item.city_id, // Add city field for filtering
           });
         });
@@ -255,6 +258,9 @@ export const actions: ActionTree<DropPointState, RootState> = {
             work_hours: item.work_hours,
             user_name: item.user_name,
             user_phone: item.user_phone,
+            city_name: item.city_name,
+            accepted_shipment_types: item.accepted_shipment_types,
+            photo: item.photo,
             city: item.city_id, // Add city field for filtering
           });
         });
@@ -289,6 +295,9 @@ export const actions: ActionTree<DropPointState, RootState> = {
                 work_hours: item.work_hours,
                 user_name: item.user_name,
                 user_phone: item.user_phone,
+                city_name: item.city_name,
+                accepted_shipment_types: item.accepted_shipment_types,
+                photo: item.photo,
                 city: item.city_id, // Add city field for filtering
               });
             });
@@ -327,6 +336,9 @@ export const actions: ActionTree<DropPointState, RootState> = {
                 work_hours: item.work_hours,
                 user_name: item.user_name,
                 user_phone: item.user_phone,
+                city_name: item.city_name,
+                accepted_shipment_types: item.accepted_shipment_types,
+                photo: item.photo,
                 city: item.city_id, // Add city field for filtering
               });
             });
@@ -403,6 +415,9 @@ export const actions: ActionTree<DropPointState, RootState> = {
             work_hours: item.work_hours,
             user_name: item.user_name || '',
             user_phone: item.user_phone || '',
+            city_name: item.city_name,
+            accepted_shipment_types: item.accepted_shipment_types,
+            photo: item.photo,
             city: item.city, // City ID
           };
           

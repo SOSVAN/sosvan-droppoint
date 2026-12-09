@@ -10,11 +10,9 @@ export interface UpdateProfilePayload {
     address: string;
     city: string;
     zip_code: string;
-    work_hours?: {
-      mondayFriday: string;
-      saturday: string;
-      sunday: string;
-    };
+    work_hours?: Record<string, string> | null;
+    accepted_shipment_types?: string[];
+    photo?: string | null;
     coordinates: {
       latitude: string;
       longitude: string;

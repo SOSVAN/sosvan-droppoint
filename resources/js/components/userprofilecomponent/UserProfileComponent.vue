@@ -151,6 +151,39 @@
           <p>{{ $t('work_hours') }}:</p>
           <WorkHoursInputComponent :initialWorkHours="dropPointData.work_hours" @updateWorkHours="updateWorkHours" />
         </div>
+        <div class="drop-point-extra" v-if="userRole.includes('DropPoint') && dropPointData">
+          <div class="drop-point-extra__block" data-shipment-types>
+            <p>{{ $t('dp_accepted_shipments') }}:</p>
+            <span class="drop-point-extra__hint">{{ $t('dp_accepted_shipments_hint') }}</span>
+            <div class="shipment-type-options">
+              <label
+                v-for="type in shipmentTypeOptions"
+                :key="type.value"
+                class="shipment-type-option"
+                :class="{ 'shipment-type-option--active': acceptedShipmentTypes.includes(type.value) }"
+              >
+                <input type="checkbox" :value="type.value" v-model="acceptedShipmentTypes" />
+                <img :src="type.icon" alt="" />
+                <span>{{ $t(type.label) }}</span>
+              </label>
+            </div>
+            <span v-if="acceptedShipmentTypes.length === 0" class="drop-point-extra__error">
+              {{ $t('dp_accepted_shipments_required') }}
+            </span>
+          </div>
+          <div class="drop-point-extra__block" data-drop-point-photo>
+            <p>{{ $t('dp_photo') }}:</p>
+            <span class="drop-point-extra__hint">{{ $t('dp_photo_hint') }}</span>
+            <div class="drop-point-photo">
+              <img v-if="dropPointPhotoPreview" :src="dropPointPhotoPreview" class="drop-point-photo__preview" alt="" />
+              <div v-else class="drop-point-photo__empty">{{ $t('dp_photo_empty') }}</div>
+              <label class="drop-point-photo__button">
+                <input type="file" accept="image/jpeg, image/png, image/webp" @change="handleDropPointPhoto" />
+                {{ dropPointPhotoPreview ? $t('dp_photo_change') : $t('dp_photo_upload') }}
+              </label>
+            </div>
+          </div>
+        </div>
         <div class="userprofile-submit-container">
           <span></span>
           <div class="userprofile-button-submit">
@@ -310,6 +343,25 @@ export default {
       { deep: false },
     );
     const dropPointData = ref(store.state.user.dropPoint ? store.state.user.dropPoint : {});
+    const shipmentTypeOptions = [
+      { value: 'standard', label: 'dp_shipments_standard', icon: '/icons/shipment-standard.svg' },
+      { value: 'non_standard', label: 'dp_shipments_non_standard', icon: '/icons/shipment-non-standard.svg' },
+    ];
+    const acceptedShipmentTypes = ref<string[]>(
+      Array.isArray(dropPointData.value?.accepted_shipment_types) && dropPointData.value.accepted_shipment_types.length
+        ? [...dropPointData.value.accepted_shipment_types]
+        : ['standard'],
+    );
+    const dropPointPhotoFile = ref<File | null>(null);
+    const dropPointPhotoPreview = ref<string | null>(dropPointData.value?.photo || null);
+    const handleDropPointPhoto = (event) => {
+      const file = event.target.files && event.target.files[0] ? event.target.files[0] : null;
+      if (!file) {
+        return;
+      }
+      dropPointPhotoFile.value = file;
+      dropPointPhotoPreview.value = URL.createObjectURL(file);
+    };
     const dropPointAddress = ref(
       dropPointData.value && dropPointData.value.address ? dropPointData.value.address : '',
     );
@@ -697,8 +749,18 @@ export default {
               work_hours: workHours,
               zip_code: getDropPointInputValue('zip_code') || '',
               coordinates,
+              accepted_shipment_types: [...acceptedShipmentTypes.value],
+              photo: dropPointPhotoPreview.value,
             },
           };
+
+          acceptedShipmentTypes.value.forEach((type) => {
+            formData.append('dropPoint[accepted_shipment_types][]', type);
+          });
+
+          if (dropPointPhotoFile.value) {
+            formData.append('drop_point_photo', dropPointPhotoFile.value);
+          }
 
           formData.append('dropPoint[address]', payload.dropPoint.address ?? '');
           formData.append('dropPoint[city]', payload.dropPoint.city ?? '');
@@ -904,6 +966,10 @@ export default {
       selectedCity,
       InputDataTypes,
       updateWorkHours,
+      shipmentTypeOptions,
+      acceptedShipmentTypes,
+      dropPointPhotoPreview,
+      handleDropPointPhoto,
       handleAddressData,
       handleInputValidation,
       validateBusinessPhoneInput,

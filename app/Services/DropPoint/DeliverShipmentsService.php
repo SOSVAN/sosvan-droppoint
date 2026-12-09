@@ -100,9 +100,10 @@ class DeliverShipmentsService
             return 'Nenurodyta';
         }
 
-        $formatted = " I-V: " . ($workHours['mondayFriday'] ?? 'Nenurodyta') . "\n" .
-                     " VI: " . ($workHours['saturday'] ?? 'Nenurodyta') . "\n" .
-                    " VII: " . ($workHours['sunday'] ?? 'Nenurodyta');
-        return $formatted;
+        if (! is_array($workHours)) {
+            return 'Nenurodyta';
+        }
+
+        return ' '.implode("\n ", \App\Support\DropPointWorkHours::lines($workHours));
     }
 }

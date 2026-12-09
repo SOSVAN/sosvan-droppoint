@@ -80,7 +80,7 @@
                   <option value="">{{ $t('select_delivery_method') }}</option>
                   <option value="drop_point">{{ $t('deliver_to_drop_point') }}</option>
                   <option value="address">{{ $t('deliver_to_address') }}</option>
-                  <option value="udrop">{{ $t('deliver_to_udrop') }}</option>
+                  <!-- LP Express pristatymas išjungtas (žr. config/services.php -> lp_express.visible) -->
                 </select>
                 
               </div>

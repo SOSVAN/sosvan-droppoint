@@ -258,7 +258,8 @@ class DropPointController extends Controller
     public function getAllDropPoints(): AnonymousResourceCollection
     {
         $dropPoints = \App\Models\DropPoint::where('is_active', 1)
-            ->with('cityRelation')
+            ->publiclyVisible()
+            ->with(['cityRelation', 'user'])
             ->get();
         return DropPointResource::collection($dropPoints);
     }

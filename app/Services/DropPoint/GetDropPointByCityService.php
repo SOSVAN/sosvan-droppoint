@@ -14,7 +14,9 @@ class GetDropPointByCityService
     public function getDropPointByCity($city, $type = null)
     {
         $query = DropPoint::where('drop_points.city', $city->id)
-            ->where('drop_points.is_active', 1);
+            ->where('drop_points.is_active', 1)
+            ->publiclyVisible()
+            ->with(['cityRelation', 'user']);
 
         // Filter by type if specified
         if ($type) {

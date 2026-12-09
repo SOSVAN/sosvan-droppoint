@@ -2,7 +2,11 @@
 
 namespace App\Services\User;
 
+use App\Models\DropPoint;
 use App\Models\User;
+use App\Support\DropPointWorkHours;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use App\Services\File\StoreImageService;
 use Illuminate\Support\Facades\Hash;
 use App\Services\City\CityService;
@@ -33,13 +37,29 @@ class UpdateService
 
         if ($request->has('dropPoint')) {
             $dropPointData = $request->get('dropPoint');
-            $user->dropPoint()->update([
+            $workHours = $dropPointData['work_hours'] ?? null;
+            $dropPointUpdate = [
                 'address' => $dropPointData['address'],
                 'city' => $this->getCity($dropPointData['city']),
                 'zip_code' => $dropPointData['zip_code'],
-                'work_hours' => json_encode($dropPointData['work_hours'] ?? null),
+                'work_hours' => json_encode(is_array($workHours) ? DropPointWorkHours::toStorage($workHours) : null),
                 'coordinates' => json_encode($dropPointData['coordinates'])
-            ]);
+            ];
+
+            // Priimamų siuntų tipai – keičiami tik tada, kai forma juos atsiunčia
+            if (array_key_exists('accepted_shipment_types', $dropPointData)) {
+                $types = array_values(array_intersect(
+                    DropPoint::SHIPMENT_TYPES,
+                    (array) $dropPointData['accepted_shipment_types'],
+                ));
+                $dropPointUpdate['accepted_shipment_types'] = json_encode($types ?: [DropPoint::SHIPMENT_STANDARD]);
+            }
+
+            $user->dropPoint()->update($dropPointUpdate);
+        }
+
+        if ($request->hasFile('drop_point_photo') && $user->dropPoint) {
+            $this->storeDropPointPhoto($user->dropPoint, $request->file('drop_point_photo'));
         }
 
         if ($request->has('business_data')) {
@@ -99,6 +119,18 @@ class UpdateService
 
         if ($request->hasFile('image')) {
             $this->storeImageService->handle($user, $request->image);
+        }
+    }
+
+    private function storeDropPointPhoto(DropPoint $dropPoint, UploadedFile $photo): void
+    {
+        $oldPhoto = $dropPoint->photo;
+        $path = $photo->store('drop_point/'.$dropPoint->id, 'public');
+
+        $dropPoint->update(['photo' => $path]);
+
+        if ($oldPhoto && $oldPhoto !== $path) {
+            Storage::disk('public')->delete($oldPhoto);
         }
     }
 

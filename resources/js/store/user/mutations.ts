@@ -75,6 +75,9 @@ export const mutations: MutationTree<UserState> = {
       dropPointState.zip_code = payload.dropPoint.zip_code || dropPointState.zip_code;
       dropPointState.coordinates = payload.dropPoint.coordinates || dropPointState.coordinates;
       dropPointState.work_hours = payload.dropPoint.work_hours || dropPointState.work_hours;
+      dropPointState.accepted_shipment_types =
+        payload.dropPoint.accepted_shipment_types || dropPointState.accepted_shipment_types;
+      dropPointState.photo = payload.dropPoint.photo || dropPointState.photo;
     }
     if (payload.business_data) {
       state.business_data = {
