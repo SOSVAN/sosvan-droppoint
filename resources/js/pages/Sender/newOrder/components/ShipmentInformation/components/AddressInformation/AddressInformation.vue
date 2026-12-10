@@ -37,6 +37,7 @@ import { defineComponent, reactive, ref, watch } from 'vue';
 import GoogleAddressInput from '../../../../../../../components/GoogleInput/GoogleAddressInput.vue';
 import InputComponent from '../../../../../../../components/input/InputComponent.vue';
 import FormValidationService from '../../../../../../../services/formValidationService';
+import { isAddressDeliveryCity } from '../../../../../../../helpers/deliveryCities';
 import { useStore } from 'vuex';
 import data from './data';
 import './styles.scss';
@@ -155,17 +156,38 @@ export default defineComponent({
       });
     };
 
+    // Pristatymas adresu galimas tik Vilniuje, Kaune ir Klaipėdoje
+    const isCityAllowed = () => {
+      const city = addressInputs.inputs.find((input) => input.name === 'city')?.value;
+      return !city || isAddressDeliveryCity(String(city));
+    };
+
+    const showCityError = () => {
+      const input = addressInputs.inputs.find((input) => input.name === 'address');
+      if (input) {
+        input.validation.state = false;
+        input.validation.message = 'dp_loc_cities_only';
+      }
+    };
+
     const handleValidationMessage = (fieldName, { state, message }) => {
       const input = addressInputs.inputs.find((input) => input.name === fieldName);
       if (input) {
         input.validation.state = state;
         input.validation.message = message;
       }
+      if (fieldName === 'address' && state && !isCityAllowed()) {
+        showCityError();
+      }
     };
 
     const handleFormSubmit = () => {
       const isValid = FormValidationService.validate(addressInputs.inputs);
       if (!isValid) {
+        return false;
+      }
+      if (!isCityAllowed()) {
+        showCityError();
         return false;
       }
 

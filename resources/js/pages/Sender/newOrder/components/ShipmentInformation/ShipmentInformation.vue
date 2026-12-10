@@ -260,9 +260,27 @@ export default defineComponent({
       selectedDroppointType: null,
     };
   },
-  mounted() {
+  async mounted() {
     this.isPickupCitySelected = this.pickupCityId > 0;
     this.isDropOffCitySelected = this.deliveryCityId > 0;
+
+    // Jei punktai jau parinkti (pvz., tituliniame puslapyje per punktų paiešką),
+    // užkrauname tų miestų punktų sąrašus, kad veiktų sąrašai, žemėlapis ir kainos.
+    if (this.isPickupCitySelected) {
+      await this.store.dispatch('fetchDroppointsByCity', { cityId: this.pickupCityId, type: 'pickup' });
+      this.droppointData = this.store.getters.getPickupDroppointsByCity;
+    }
+    if (this.deliveryType === 'drop_point' && this.isDropOffCitySelected) {
+      await this.store.dispatch('fetchDroppointsByCity', { cityId: this.deliveryCityId, type: 'drop_off' });
+      const deliveryPoints = this.store.getters.getDeliveryDroppointsByCity || [];
+      this.shipmentDroppointsCache[`deliveryDroppoints_${this.arrayIndex}`] = deliveryPoints;
+
+      const chosen = deliveryPoints.find((point) => point.id === this.dropOffDroppointId);
+      if (chosen) {
+        this.selectedDroppointType = chosen.type;
+        this.$emit('update:droppointType', { index: this.arrayIndex, value: chosen.type });
+      }
+    }
     
     console.log('=== MOUNTED DEBUG ===');
     console.log('Initial selectedDroppointType:', this.selectedDroppointType);

@@ -33,13 +33,23 @@
       <div class="price-images">
         <div class="maps-section">
         
-        <div class="map-container">
-          <div id="drop-points-map" class="google-map"></div>
-          <transition name="dp-map-card">
-            <div v-if="selectedPoint" class="map-point-card" data-map-point-card>
-              <DropPointCard :point="selectedPoint" :closable="true" @close="closePointCard" />
-            </div>
-          </transition>
+        <div class="dp-locator-layout">
+          <DropPointLocator ref="locator" :points="dropPoints" @located="handleLocated" @focus-point="focusPoint" />
+          <div class="map-container">
+            <div id="drop-points-map" class="google-map"></div>
+            <transition name="dp-map-card">
+              <div v-if="selectedPoint" class="map-point-card" data-map-point-card>
+                <DropPointCard :point="selectedPoint" :closable="true" @close="closePointCard">
+                  <template #actions>
+                    <div class="dp-locator-card-actions">
+                      <button type="button" data-card-select="dropoff" @click="choosePoint('dropoff')">{{ $t('dp_loc_card_dropoff') }}</button>
+                      <button type="button" class="is-outline" data-card-select="pickup" @click="choosePoint('pickup')">{{ $t('dp_loc_card_pickup') }}</button>
+                    </div>
+                  </template>
+                </DropPointCard>
+              </div>
+            </transition>
+          </div>
         </div>
       </div>
         <img
@@ -215,6 +225,7 @@ import faqService, { FaqItem, FaqTranslations } from '../../services/faqService'
 import apiService from '../../services/apiService';
 import ChatModal from '../../components/ChatModal.vue';
 import DropPointCard from '../../components/DropPointCard/DropPointCard.vue';
+import DropPointLocator from '../../components/DropPointLocator/DropPointLocator.vue';
 import './styles.scss';
 
 export default defineComponent({
@@ -222,6 +233,7 @@ export default defineComponent({
   components: {
     ChatModal,
     DropPointCard,
+    DropPointLocator,
   },
   setup() {
     const store = useStore();
@@ -235,8 +247,66 @@ export default defineComponent({
     const isLoadingMap = ref(false);
     const selectedPoint = ref<any>(null);
 
+    const locator = ref<any>(null);
+    // žymeklių paspaudimai pagal punkto id – kad punktą būtų galima atidaryti iš sąrašo
+    const markerActions: Record<number, () => void> = {};
+    let userMarker: any = null;
+
     const closePointCard = () => {
       selectedPoint.value = null;
+    };
+
+    const focusPoint = (point: any) => {
+      const open = markerActions[point?.id];
+      if (open) {
+        open();
+      }
+    };
+
+    // Kortelės mygtukai „Paliksiu siuntą čia“ / „Gavėjas atsiims čia“
+    const choosePoint = (row: 'dropoff' | 'pickup') => {
+      if (selectedPoint.value && locator.value) {
+        locator.value.selectPoint(row, selectedPoint.value);
+        selectedPoint.value = null;
+      }
+    };
+
+    // Įvedus adresą: pažymime jį žemėlapyje ir parodome artimiausius punktus
+    const handleLocated = ({ location, nearest }: { location: { lat: number; lng: number }; nearest: any[] }) => {
+      const googleMaps = (window as any).google;
+      if (!map.value || !googleMaps || !googleMaps.maps) {
+        return;
+      }
+      selectedPoint.value = null;
+
+      if (!userMarker) {
+        userMarker = new googleMaps.maps.Marker({
+          map: map.value,
+          zIndex: 20,
+          icon: {
+            path: googleMaps.maps.SymbolPath.CIRCLE,
+            scale: 9,
+            fillColor: '#2563eb',
+            fillOpacity: 1,
+            strokeColor: '#ffffff',
+            strokeWeight: 3,
+          },
+        });
+      }
+      userMarker.setPosition(location);
+
+      const bounds = new googleMaps.maps.LatLngBounds();
+      bounds.extend(location);
+      nearest.slice(0, 3).forEach((point) => {
+        bounds.extend({
+          lat: parseFloat(point.coordinates.latitude),
+          lng: parseFloat(point.coordinates.longitude),
+        });
+      });
+      map.value.fitBounds(bounds, 70);
+      if ((map.value.getZoom() || 0) > 15) {
+        map.value.setZoom(15);
+      }
     };
     
     // Modal state
@@ -424,7 +494,7 @@ export default defineComponent({
             zIndex: 1,
           });
 
-          marker.addListener('click', () => {
+          const openPoint = () => {
             resetActiveMarker();
             activeMarker = marker;
             marker.setIcon(markerIcon(Math.round(markerSize * 1.35)));
@@ -442,7 +512,10 @@ export default defineComponent({
               // kortelė dešinėje – žymeklį paliekame kairėje žemėlapio pusėje
               map.value.panBy(170, 0);
             }
-          });
+          };
+
+          marker.addListener('click', openPoint);
+          markerActions[point.id] = openPoint;
         }
       });
     };
@@ -565,6 +638,10 @@ export default defineComponent({
       isLoadingMap,
       selectedPoint,
       closePointCard,
+      locator,
+      focusPoint,
+      choosePoint,
+      handleLocated,
     };
   },
   data() {

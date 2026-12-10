@@ -183,6 +183,38 @@
     }
   }
   
+  // Paieška kairėje, žemėlapis dešinėje (telefone – vienas po kitu)
+  .dp-locator-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 25rem) minmax(0, 1fr);
+    gap: 1.25rem;
+    align-items: stretch;
+
+    .dp-locator {
+      max-height: 720px;
+      overflow-y: auto;
+    }
+
+    .map-container {
+      height: auto;
+      min-height: 720px;
+    }
+
+    @media screen and (max-width: 1023px) {
+      grid-template-columns: minmax(0, 1fr);
+
+      .dp-locator {
+        max-height: none;
+        overflow: visible;
+      }
+
+      .map-container {
+        height: 600px;
+        min-height: 0;
+      }
+    }
+  }
+
   .map-container {
     width: 100%;
     height: 500px;
