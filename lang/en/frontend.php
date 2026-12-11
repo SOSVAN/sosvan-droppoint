@@ -870,6 +870,7 @@ return array(
   'dp_loc_pick_from_list' => 'Please choose an address from the suggested list.',
   'dp_loc_need_house_number' => 'Please enter the exact address with a house number.',
   'dp_loc_address_ok' => 'We deliver to this address',
+  'dp_loc_apartment_next' => 'You will enter the apartment number in the next step.',
   'dp_loc_use_location' => 'Use my location',
   'dp_loc_my_location' => 'My location',
   'dp_loc_location_failed' => 'We could not determine your location. Please enter an address.',

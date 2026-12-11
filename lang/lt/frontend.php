@@ -1003,6 +1003,7 @@ return array(
   'dp_loc_pick_from_list' => 'Pasirinkite adresą iš siūlomo sąrašo.',
   'dp_loc_need_house_number' => 'Nurodykite tikslų adresą su namo numeriu.',
   'dp_loc_address_ok' => 'Pristatome šiuo adresu',
+  'dp_loc_apartment_next' => 'Buto numerį įrašysite kitame žingsnyje.',
   'dp_loc_use_location' => 'Naudoti mano buvimo vietą',
   'dp_loc_my_location' => 'Mano buvimo vieta',
   'dp_loc_location_failed' => 'Nepavyko nustatyti jūsų vietos. Įrašykite adresą.',

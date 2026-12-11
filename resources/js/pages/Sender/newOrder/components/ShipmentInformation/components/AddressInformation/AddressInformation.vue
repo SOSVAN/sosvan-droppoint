@@ -1,5 +1,5 @@
 <template>
-  <div class="dropdowns-container">
+  <div class="dropdowns-container" ref="container">
     <div
       v-for="input in addressInputs.inputs"
       :key="input.name"
@@ -33,7 +33,8 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, reactive, ref, watch } from 'vue';
+import { defineComponent, onMounted, reactive, ref, watch } from 'vue';
+import { useRoute } from 'vue-router';
 import GoogleAddressInput from '../../../../../../../components/GoogleInput/GoogleAddressInput.vue';
 import InputComponent from '../../../../../../../components/input/InputComponent.vue';
 import FormValidationService from '../../../../../../../services/formValidationService';
@@ -75,6 +76,23 @@ export default defineComponent({
     const store = useStore();
     const addressInputs = reactive(data.data()).addressInputs;
     const isAddressSelected = ref(false);
+    const route = useRoute();
+    const container = ref<HTMLElement | null>(null);
+
+    // Atėjus iš punktų paieškos su jau įrašytu adresu, parodome buto numerio lauką.
+    onMounted(() => {
+      if (route.query.focus !== 'apartment') {
+        return;
+      }
+      setTimeout(() => {
+        const field = container.value?.querySelector<HTMLInputElement>('.apartment-field input');
+        if (!field) {
+          return;
+        }
+        field.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        field.focus({ preventScroll: true });
+      }, 700);
+    });
 
     if (props.initialAddress) {
       const addressInput = addressInputs.inputs.find((input) => input.name === 'address');
@@ -194,7 +212,7 @@ export default defineComponent({
       return true;
     };
 
-    return { addressInputs, handleAddressData, handleFormSubmit, handleAddressSelection, handleValidationMessage };
+    return { container, addressInputs, handleAddressData, handleFormSubmit, handleAddressSelection, handleValidationMessage };
   },
 });
 </script>

@@ -77,6 +77,9 @@
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.5 3 3 6-7" /></svg>
           {{ $t('dp_loc_address_ok') }}: {{ state.address.city }}
         </p>
+        <p v-if="row.key === 'address' && state.address.valid" class="dp-locator__message dp-locator__message--note" data-locator-apartment-note>
+          {{ $t('dp_loc_apartment_next') }}
+        </p>
 
         <!-- Artimiausi punktai -->
         <div v-if="row.key !== 'address' && state[row.key].results.length" class="dp-locator__results" :data-locator-results="row.key">
@@ -397,7 +400,11 @@ export default defineComponent({
       await store.dispatch('resetOrderData');
       await store.dispatch('setDeliveryType', type);
       store.getters.getSenderOrderData.push(form);
-      router.push({ name: routesConst.SenderUnauthorizedNewOrder });
+      // Pristatant adresu forma atsidaro ties buto numerio lauku.
+      router.push({
+        name: routesConst.SenderUnauthorizedNewOrder,
+        query: type === DeliveryTypes.ADDRESS ? { focus: 'apartment' } : undefined,
+      });
     };
 
     onMounted(attachAll);

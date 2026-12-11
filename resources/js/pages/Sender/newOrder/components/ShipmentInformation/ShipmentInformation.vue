@@ -1,6 +1,6 @@
 <template>
   <CardComponent class="shipment-information-card" :id="`shipmentDeliveryInfo${arrayIndex}`"
-    :cardHeight="deliveryType === 'address' ? 820 : 625" :isToggleBtn="true">
+    :cardHeight="deliveryType === 'address' ? 790 : 645" :isToggleBtn="true" ref="card">
     <template #cardContent>
       <div class="card-shipment-information-content">
         <div class="title-wrapper">
@@ -263,6 +263,11 @@ export default defineComponent({
   async mounted() {
     this.isPickupCitySelected = this.pickupCityId > 0;
     this.isDropOffCitySelected = this.deliveryCityId > 0;
+
+    // Telefone pirmos siuntos informacija atidaroma iš karto (kitos kortelės lieka suskleistos).
+    if (this.arrayIndex === 0) {
+      this.$nextTick(() => (this.$refs.card as any)?.handleOpenDropdownContent?.());
+    }
 
     // Jei punktai jau parinkti (pvz., tituliniame puslapyje per punktų paiešką),
     // užkrauname tų miestų punktų sąrašus, kad veiktų sąrašai, žemėlapis ir kainos.

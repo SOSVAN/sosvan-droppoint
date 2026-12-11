@@ -24,8 +24,8 @@
 @media only screen and (max-width: 34.063rem) {
   //545px
   .shipment-type-card {
-    .card-content {
-      .title-wrapper {
+    .shipment-type-card-content {
+      .shipment-title-wrapper {
         margin-top: -0.688rem;
       }
     }
@@ -35,7 +35,7 @@
 @media only screen and (max-width: 25rem) {
   //400px
   .shipment-type-card {
-    .card-content {
+    .shipment-type-card-content {
       .radio-input-wrapper {
         flex-wrap: wrap;
         row-gap: 0.938rem;
